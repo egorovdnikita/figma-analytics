@@ -1,18 +1,20 @@
 /**
  * Данные для страницы «Обзор». Значения цветов не дублируются: они читаются из
- * src/index.css, единственного источника правды для рантайма. Раньше здесь
+ * сгенерированного runtime.css и локального index.css. Раньше здесь
  * лежала копия, и после смены дизайн-системы она осталась с фиолетовым брендом
  * и старыми серыми — страница показывала не то, чем красится приложение.
  * Руками ведутся только описания и путь в Figma, по которому токен сверять.
  */
-import css from '../index.css?raw'
+import localCss from '../index.css?raw'
+import runtimeCss from './runtime.css?raw'
+const css = runtimeCss + '\n' + localCss
 
 function readBlock(selector: string): Record<string, string> {
-  const start = css.indexOf(`${selector} {`)
-  if (start === -1) return {}
-  const body = css.slice(start, css.indexOf('\n}', start))
   const vars: Record<string, string> = {}
-  for (const match of body.matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)) vars[match[1]] = match[2].trim()
+  for (const block of css.matchAll(/(:root|\.dark)\s*\{([^}]+)\}/g)) {
+    if (block[1] !== selector) continue
+    for (const match of block[2].matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)) vars[match[1]] = match[2].trim()
+  }
   return vars
 }
 
@@ -41,7 +43,7 @@ const COLORS: { name: string; description: string }[] = [
   { name: 'grass', description: 'Акцент: primary-кнопки, активное · interaction/accent/solid/fill/default (Deep)' },
   { name: 'grass-hover', description: 'Акцент при наведении · interaction/accent/solid/fill/hover' },
   { name: 'grass-active', description: 'Акцент при нажатии · interaction/accent/solid/fill/active' },
-  { name: 'grass-ink', description: 'Текст на мягком акценте · interaction/accent/soft/content/enabled' },
+  { name: 'grass-ink', description: 'Текст на мягком акценте · interaction/accent/soft/content/default' },
   { name: 'grass-soft', description: 'Мягкий акцент · interaction/accent/soft/fill/default' },
   { name: 'grass-soft-hover', description: 'Мягкий акцент при наведении · interaction/accent/soft/fill/hover' },
   { name: 'lilac', description: 'Вторичный акцент: фокус, ссылки · brand color/solid/450' },
@@ -79,10 +81,10 @@ export interface RadiusToken {
 
 // Brand ・ Rounding, мода Medium (см. tailwind.config.ts).
 export const radiusTokens: RadiusToken[] = [
-  { name: 'chip', value: '8px', className: 'rounded-chip', description: 'Чипы, теги · rounding/xs' },
-  { name: 'control', value: '16px', className: 'rounded-control', description: 'Инпуты, кнопки, пункты навигации, трек Segmented · rounding/m' },
-  { name: 'card', value: '24px', className: 'rounded-card', description: 'Карточки, модальные окна, панели · rounding/xl' },
-  { name: 'full', value: '9999px', className: 'rounded-full', description: 'Аватары, точки, переключатель Switch · rounding/full' },
+  { name: 'chip', value: light['--radius-chip'], className: 'rounded-chip', description: 'Чипы, теги · rounding/xs' },
+  { name: 'control', value: light['--radius-control'], className: 'rounded-control', description: 'Инпуты, кнопки, пункты навигации, трек Segmented · rounding/m' },
+  { name: 'card', value: light['--radius-card'], className: 'rounded-card', description: 'Карточки, модальные окна, панели · rounding/xl' },
+  { name: 'full', value: light['--radius-full'], className: 'rounded-full', description: 'Аватары, точки, переключатель Switch · rounding/full' },
 ]
 
 export interface ShadowToken {
@@ -95,7 +97,7 @@ export interface ShadowToken {
 export const shadowTokens: ShadowToken[] = [
   {
     name: 'pop',
-    value: '0 18px 48px -16px rgb(0 0 0 / 0.28), 0 2px 8px -2px rgb(0 0 0 / 0.12)',
+    value: light['--shadow-pop'],
     className: 'shadow-pop',
     description: 'Всплывающие модальные окна и попапы',
   },
@@ -106,7 +108,7 @@ export interface TypeScaleToken {
   usage: string
 }
 
-// Шаги из Primitives ・ Typography (font-size/*). Других кеглей в приложении нет.
+// Документируемые шаги Primitives Typography. Локальные кегли перечислены в docs/TOKENS.md.
 export const typeScale: TypeScaleToken[] = [
   { size: 10, usage: 'Служебные подписи заглавными, оси графиков (caption/m)' },
   { size: 12, usage: 'Подписи, чипы, вторичный текст, компактные кнопки (caption/l)' },
@@ -117,5 +119,4 @@ export const typeScale: TypeScaleToken[] = [
   { size: 28, usage: 'Заголовок раздела в шапке, заголовки онбординга' },
 ]
 
-export const fontFamily =
-  "'Inter Variable', 'Golos Text', -apple-system, 'Segoe UI', system-ui, sans-serif"
+export const fontFamily = light['--font-body']

@@ -22,7 +22,7 @@ export const Playground: Story = {}
 export const ВсеТона: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: 'flex', gap: 8 }}>
+    <div style={{ display: 'flex', gap: "var(--box-prim-spacing-spacing-8)" }}>
       <Chip tone="neutral">Нейтральный</Chip>
       <Chip tone="grass">Подтверждено</Chip>
       <Chip tone="lilac">Возможно</Chip>

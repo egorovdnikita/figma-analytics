@@ -20,7 +20,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        'inline-flex h-6 items-center rounded-chip px-2.5 text-[12px] font-medium',
+        'inline-flex h-6 items-center rounded-chip px-2.5 text-[length:var(--box-prim-type-typography-font-size-12)] font-medium',
         tones[tone],
         className,
       )}

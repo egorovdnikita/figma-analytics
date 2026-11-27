@@ -413,7 +413,7 @@ export function FigmaWorkspace({
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <header className="shrink-0 px-4 pt-3">
             <div className="drag-region flex h-11 items-center justify-between gap-4">
-              <h1 className="truncate text-[28px] font-bold leading-none tracking-tight text-ink">
+              <h1 className="truncate text-[length:var(--box-prim-type-typography-font-size-28)] font-bold leading-none tracking-tight text-ink">
                 {selectedFile ? selectedFile.name : sectionTitle}
               </h1>
               <div className="no-drag flex min-w-0 shrink-0 items-center gap-2">

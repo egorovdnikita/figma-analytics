@@ -87,7 +87,7 @@ export const КарточкаСТаблицей: Story = {
       subtitle="Переключатель «Таблица» — обязательная опора для цвета"
       legend={<Legend items={SERIES.map((item) => ({ label: item.name, color: item.color }))} />}
       table={
-        <table className="w-full text-[12px]">
+        <table className="w-full text-[length:var(--box-prim-type-typography-font-size-12)]">
           <tbody>
             {WEEKS.map((week, index) => (
               <tr key={week} className="border-t border-line">

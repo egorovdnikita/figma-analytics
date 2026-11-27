@@ -1,4 +1,4 @@
-// Сгенерировано scripts/sync-design-tokens.mjs из egorovdnikita/box-ui@5309aef — ☯︎ Brand ・ Rounding.
+// Сгенерировано scripts/sync-design-tokens.mjs из Box UI · tokens/box-ui (provenance.json) — ☯︎ Brand ・ Rounding.
 // Руками не править: перезапустите скрипт.
 // Приложение использует моду Medium: rounded-card = rounding/xl, rounded-control = rounding/m,
 // rounded-chip = rounding/xs (tailwind.config.ts).

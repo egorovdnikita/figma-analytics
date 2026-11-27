@@ -103,7 +103,7 @@ export function FilesPanel({
           title="Самые нагруженные файлы"
           subtitle="События за текущий период"
           table={
-            <table className="w-full text-[14px]">
+            <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
               <tbody>
                 {rows.slice(0, 12).map((file) => (
                   <tr key={file.fileKey} className="border-t border-line">
@@ -124,7 +124,7 @@ export function FilesPanel({
           title="Открытых обсуждений"
           subtitle="Файлы с незакрытыми комментариями"
           table={
-            <table className="w-full text-[14px]">
+            <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
               <tbody>
                 {rows
                   .filter((f) => f.openComments > 0)
@@ -160,7 +160,7 @@ export function FilesPanel({
               : 'Отметки «Ready for dev» из Dev Mode'
           }
           table={
-            <table className="w-full text-[14px]">
+            <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
               <tbody>
                 {handoffs.handoffsByFile.slice(0, 12).map((file) => (
                   <tr key={file.fileKey} className="border-t border-line">
@@ -186,7 +186,7 @@ export function FilesPanel({
               items={handoffs.handoffsByFile.slice(0, 6).map((file) => ({ label: file.fileName, value: file.count }))}
             />
           ) : (
-            <p className="text-[12px] text-muted">За этот период файлы в разработку не передавали.</p>
+            <p className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">За этот период файлы в разработку не передавали.</p>
           )}
         </ChartCard>
 
@@ -194,7 +194,7 @@ export function FilesPanel({
           title="Держится на одном человеке"
           subtitle="Файлы, где один автор сделал 80%+ сохранений за 90 дней"
           table={
-            <table className="w-full text-[14px]">
+            <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
               <tbody>
                 {keepers.atRisk.slice(0, 12).map((file) => (
                   <tr key={file.fileKey} className="border-t border-line">
@@ -224,28 +224,28 @@ export function FilesPanel({
               items={keepers.keepers.slice(0, 6).map((person) => ({ label: person.handle, value: person.files }))}
             />
           ) : (
-            <p className="text-[12px] text-muted">Над каждым активным файлом работает больше одного человека.</p>
+            <p className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">Над каждым активным файлом работает больше одного человека.</p>
           )}
         </ChartCard>
       </div>
 
       <div className="viz rounded-card bg-surface p-4">
         <div className="mb-3 flex items-center gap-3">
-          <h3 className="text-[14px] font-semibold text-ink">Все файлы ({rows.length})</h3>
+          <h3 className="text-[length:var(--box-prim-type-typography-font-size-14)] font-semibold text-ink">Все файлы ({rows.length})</h3>
           <div className="ml-auto w-[240px]">
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Поиск по файлам и проектам…"
-              className="h-8 text-[14px]"
+              className="h-8 text-[length:var(--box-prim-type-typography-font-size-14)]"
             />
           </div>
         </div>
 
         <div className="scroll-thin max-h-[520px] overflow-auto pt-1">
-          <table className="w-full text-[14px]">
+          <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
             <thead className="sticky top-0 bg-surface">
-              <tr className="text-left text-[12px] text-faint">
+              <tr className="text-left text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">
                 <SortHeader label="Файл" active={sort === 'name'} onClick={() => setSort('name')} />
                 <th className="pb-2 pl-2 font-medium">Проект</th>
                 <SortHeader label="Событий" align="right" active={sort === 'activity'} onClick={() => setSort('activity')} />
@@ -297,7 +297,7 @@ export function FilesPanel({
 
       {stale.length > 0 ? (
         <section className="rounded-card bg-surface p-4">
-          <h3 className="mb-3 flex items-center gap-1.5 text-[14px] font-semibold text-ink">
+          <h3 className="mb-3 flex items-center gap-1.5 text-[length:var(--box-prim-type-typography-font-size-14)] font-semibold text-ink">
             <AppIcon name="CalendarOff" size={16} className="text-[var(--danger-ink)]" />
             Заброшенные файлы — 30+ дней без изменений ({stale.length})
           </h3>
@@ -307,10 +307,10 @@ export function FilesPanel({
                 key={file.fileKey}
                 type="button"
                 onClick={() => onOpenFile(file.fileKey, file.name)}
-                className="flex h-8 w-full items-center gap-2 rounded-control px-2 text-left text-[14px] text-ink hover:bg-[var(--ghost-hover)]"
+                className="flex h-8 w-full items-center gap-2 rounded-control px-2 text-left text-[length:var(--box-prim-type-typography-font-size-14)] text-ink hover:bg-[var(--ghost-hover)]"
               >
                 <span className="flex-1 truncate">{file.name}</span>
-                <span className="shrink-0 text-[12px] text-faint">
+                <span className="shrink-0 text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">
                   {file.lastModified ? `${daysSince(file.lastModified)} дн.` : ''}
                 </span>
               </button>
@@ -363,9 +363,9 @@ function BigNumber({
     <div className="mb-4 flex items-end gap-3">
       <p className="font-display display-md text-ink">{value.toLocaleString('ru')}</p>
       <div className="pb-0.5">
-        <p className="text-[12px] text-muted">{caption}</p>
+        <p className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">{caption}</p>
         {delta !== undefined && delta !== null ? (
-          <p className={cn('text-[12px]', delta >= 0 ? 'text-[var(--viz-good)]' : 'text-[var(--viz-bad)]')}>
+          <p className={cn('text-[length:var(--box-prim-type-typography-font-size-12)]', delta >= 0 ? 'text-[var(--viz-good)]' : 'text-[var(--viz-bad)]')}>
             {delta >= 0 ? '+' : ''}
             {Math.round(delta)}% {deltaCaption}
           </p>

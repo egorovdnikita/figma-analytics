@@ -4,7 +4,7 @@ export function PlaceholderScreen({ icon, title }: { icon: ReactNode; title: str
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 text-muted">
       {icon}
-      <p className="text-[14px]">Раздел «{title}» скоро появится</p>
+      <p className="text-[length:var(--box-prim-type-typography-font-size-14)]">Раздел «{title}» скоро появится</p>
     </div>
   )
 }

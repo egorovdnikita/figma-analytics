@@ -19,7 +19,7 @@ export const Playground: Story = {}
 export const Размеры: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: "var(--box-prim-spacing-spacing-12)" }}>
       {[24, 32, 36, 48, 64].map((size) => (
         <Avatar key={size} name="Никита Егоров" size={size} />
       ))}

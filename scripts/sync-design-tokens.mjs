@@ -1,31 +1,16 @@
-/**
- * Синхронизация страниц токенов в Storybook с дизайн-системой box-ui.
- *
- * Источник правды — дампы переменных Figma в репозитории box-ui
- * (tokens/figma/*.txt). Скрипт читает их, разрешает алиасы и пишет данные
- * для страниц в src/design-system/. Руками эти файлы не правятся: раньше их
- * сгенерировали из старых файлов Figma, и после перестройки дизайн-системы они
- * тихо разошлись с ней — фиолетовый бренд, «Hight», коллекция Opacity, которой
- * больше нет.
- *
- *   node scripts/sync-design-tokens.mjs                 # из main на GitHub
- *   node scripts/sync-design-tokens.mjs --ref 5309aef   # из конкретного коммита
- *   node scripts/sync-design-tokens.mjs --from ../box-ui/tokens/figma
- *
- * Рантайм-значения в src/index.css скрипт не трогает: там токены сведены к
- * переменным приложения, и это осознанная правка, а не выгрузка.
- */
+/** Воспроизводимый синк snapshot Box UI → Storybook, runtime CSS и Tailwind. См. docs/TOKENS.md. */
 import fs from 'node:fs'
+import crypto from 'node:crypto'
 import path from 'node:path'
+import defaultTheme from 'tailwindcss/defaultTheme.js'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(ROOT, 'src', 'design-system')
-const REPO = 'egorovdnikita/box-ui'
 const FILES = [
   'prim-color', 'prim-type', 'prim-rounding', 'prim-spacing', 'prim-size',
   'sys-color', 'sys-theme', 'sys-responsive', 'sys-status',
-  'brand-color', 'brand-rounding', 'brand-type', 'brand-icon',
+  'brand-color', 'brand-rounding', 'brand-type', 'sys-appearance', 'sys-state',
 ]
 
 const args = process.argv.slice(2)
@@ -37,20 +22,19 @@ const flag = (name) => {
 /* ---------- чтение дампов ---------- */
 
 async function readDumps() {
-  const from = flag('--from')
-  const ref = flag('--ref') ?? 'main'
+  const from = flag('--from') ?? path.join(ROOT, 'tokens/box-ui')
   const texts = {}
+  const provenance = flag('--from') ? null : JSON.parse(fs.readFileSync(path.join(from, 'provenance.json'), 'utf8'))
   for (const name of FILES) {
-    if (from) {
-      texts[name] = fs.readFileSync(path.resolve(from, `${name}.txt`), 'utf8')
-    } else {
-      const url = `https://raw.githubusercontent.com/${REPO}/${ref}/tokens/figma/${name}.txt`
-      const res = await fetch(url)
-      if (!res.ok) throw new Error(`${url}: ${res.status}`)
-      texts[name] = await res.text()
+    const file = `${name}.txt`
+    const bytes = fs.readFileSync(path.resolve(from, file))
+    if (provenance) {
+      const hash = crypto.createHash('sha256').update(bytes).digest('hex')
+      if (provenance.sha256[file] !== hash) throw new Error(`Повреждён snapshot: ${file}; выполните tokens:update`)
     }
+    texts[name] = bytes.toString('utf8')
   }
-  return { texts, source: from ? path.resolve(from) : `${REPO}@${ref}` }
+  return { texts, source: 'Box UI · tokens/box-ui (provenance.json)' }
 }
 
 /** Грамматика — tokens/figma/README.md в box-ui. */
@@ -79,7 +63,12 @@ function parse(text) {
 }
 
 function makeResolver(collections) {
-  const pick = (values, mode) => values[mode] ?? values.Value ?? Object.values(values)[0]
+  const pick = (values, mode, collection) => {
+    const selected = MODES[collection] ?? (collection === 'sys-theme' && !['Light', 'Dark'].includes(mode) ? 'Light' : mode)
+    const value = values[selected] ?? values.Value
+    if (value === undefined) throw new Error(`Неизвестная мода ${collection}:${selected}`)
+    return value
+  }
 
   /** Возвращает конечное значение и путь примитива, на котором кончилась цепочка. */
   function resolve(raw, mode, depth = 0) {
@@ -93,7 +82,11 @@ function makeResolver(collections) {
       const [collection, name] = raw.slice(1).split(/:(.+)/)
       const row = collections[collection]?.rows.get(name)
       if (!row) throw new Error(`алиас в пустоту: ${raw}`)
-      const next = resolve(pick(row, mode), mode, depth + 1)
+      const next = resolve(pick(row, mode, collection), mode, depth + 1)
+      const blackWhiteAlpha = name.match(/^color\/alpha\/(black|white)\/(\d+)$/)
+      if (runtimeColors && collection === 'prim-color' && blackWhiteAlpha && Number(blackWhiteAlpha[2]) < 100) {
+        next.value = withAlpha(next.value, Number(blackWhiteAlpha[2]) / 100)
+      }
       return { value: next.value, primitive: next.primitive ?? `${collection}:${name}` }
     }
     return { value: raw.replace(/^"|"$/g, ''), primitive: null }
@@ -105,11 +98,15 @@ function makeResolver(collections) {
   }
 }
 
+let runtimeColors = false
 function withAlpha(hex, alpha) {
   const h = hex.replace('#', '')
+  if (runtimeColors) return `rgb(${[0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)).join(' ')} / ${alpha})`
   const base = h.length === 8 ? parseInt(h.slice(6), 16) / 255 : 1
   return `#${h.slice(0, 6)}${Math.round(base * alpha * 255).toString(16).padStart(2, '0')}`
 }
+
+const MODES = { 'brand-color': 'Deep', 'sys-status': 'Negative', 'brand-type': 'Inter Variable', 'brand-rounding': 'Medium', 'sys-responsive': 'Desktop', 'sys-appearance': 'Solid', 'sys-state': 'Default' }
 
 const num = (value) => (value === 'full' ? 9999 : Number(value))
 const prettyPrimitive = (ref) => (ref ? ref.replace(/^prim-color:color\//, '').replace(/^sys-color:color\//, '') : '')
@@ -121,7 +118,11 @@ const banner = (source, what) =>
 const { texts, source } = await readDumps()
 const collections = Object.fromEntries(FILES.map((name) => [name, parse(texts[name])]))
 const resolve = makeResolver(collections)
-const write = (file, body) => fs.writeFileSync(path.join(OUT, file), body)
+for (const [collection, data] of Object.entries(collections)) {
+  for (const name of data.rows.keys()) for (const mode of data.modes) resolve(collection, name, mode)
+}
+const pending = new Map()
+const write = (file, body) => pending.set(path.join(OUT, file), body)
 const json = (value) => JSON.stringify(value, null, 2)
 
 // Примитивы: палитра по оттенкам + чёрный и белый по прозрачности.
@@ -238,7 +239,7 @@ const json = (value) => JSON.stringify(value, null, 2)
   write(
     'semantic-tokens.ts',
     banner(source, figma) +
-      `// Значения, зависящие от бренда и статуса, разрешены в модах ${collections['brand-color'].modes[0]} и ${collections['sys-status'].modes[0]}.\n` +
+      `// Значения, зависящие от бренда и статуса, разрешены в модах ${collections['brand-color'].modes[0]} и Negative.\n` +
       `export interface SemanticToken { name: string; light: string; dark: string; lightPrimitive: string; darkPrimitive: string }\n` +
       `export interface SemanticGroup { namespace: string; tokens: SemanticToken[] }\n\n` +
       `export const SEMANTIC_GROUPS: SemanticGroup[] = ${json([...groups.values()])}\n`,
@@ -273,4 +274,69 @@ const json = (value) => JSON.stringify(value, null, 2)
   )
 }
 
-console.log(`Токены синхронизированы из ${source}`)
+// Рабочие aliases и исключения: всё генерируется тем же графом, что Storybook.
+const bindings = JSON.parse(fs.readFileSync(path.join(ROOT, 'tokens/bindings.json'), 'utf8'))
+runtimeColors = true
+let runtime = '/* Сгенерировано tokens:sync; см. tokens/bindings.json. */\n'
+for (const mode of ['Light', 'Dark']) {
+  runtime += `${mode === 'Light' ? ':root' : '.dark'} {\n`
+  for (const [name, binding] of Object.entries(bindings)) {
+    const [collection, token] = binding.ref.split(':')
+    let value = resolve(collection, token, binding.mode ?? mode).value
+    if (binding.unit) value += binding.unit
+    if (binding.suffix) value = `'${value}'${binding.suffix}`
+    runtime += `  --${name}: ${value}; /* ${binding.ref} */\n`
+  }
+  runtime += '}\n'
+}
+const tailwind = { spacing: {}, borderRadius: {}, fontSize: {}, fontWeight: {}, lineHeight: {}, letterSpacing: {} }
+const definitions = []
+for (const collection of ['prim-spacing', 'prim-size', 'prim-rounding', 'prim-type']) {
+  for (const token of collections[collection].rows.keys()) {
+    const value = resolve(collection, token, 'Value').value
+    if (!Number.isFinite(Number(value))) continue
+    if (token.includes('letter-spacing')) continue // проценты Figma не равны CSS длине
+    const unit = token.includes('font-weight') ? '' : 'px'
+    definitions.push(`  --box-${collection}-${token.replaceAll('/', '-')}: ${value}${unit};`)
+  }
+}
+const bind = (group, key, value, collection, token, unit) => {
+  if (!collections[collection].rows.has(token)) return value
+  const sourceValue = resolve(collection, token, 'Value').value
+  const numeric = value.endsWith('rem') ? parseFloat(value) * 16 : value.endsWith('px') ? parseFloat(value) : Number(value)
+  if (Number(sourceValue) !== numeric) return value
+  const name = `box-${collection}-${token.replaceAll('/', '-')}`
+  definitions.push(`  --${name}: ${sourceValue}${unit};`)
+  return `var(--${name})`
+}
+for (const [key, value] of Object.entries(defaultTheme.spacing)) {
+  const px = value.endsWith('rem') ? parseFloat(value) * 16 : parseFloat(value)
+  tailwind.spacing[key] = bind('spacing', key, value, 'prim-spacing', `spacing/${px}`, 'px')
+}
+for (const [key, value] of Object.entries(defaultTheme.borderRadius)) {
+  const px = value.endsWith('rem') ? parseFloat(value) * 16 : parseFloat(value)
+  tailwind.borderRadius[key] = bind('radius', key, value, 'prim-rounding', `rounding/${px}`, 'px')
+}
+for (const [key, value] of Object.entries(defaultTheme.fontSize)) {
+  const [size, options] = value
+  tailwind.fontSize[key] = [bind('type', key, size, 'prim-type', `typography/font-size/${parseFloat(size) * 16}`, 'px'), {
+    ...options, lineHeight: bind('line', key, options.lineHeight, 'prim-type', `typography/line-height/${parseFloat(options.lineHeight) * 16}`, 'px')
+  }]
+}
+for (const [key, value] of Object.entries(defaultTheme.fontWeight)) {
+  tailwind.fontWeight[key] = bind('weight', key, value, 'prim-type', `typography/font-weight/${key}`, '')
+}
+runtime += `:root {\n${[...new Set(definitions)].join('\n')}\n}\n`
+write('runtime.css', runtime)
+write('tailwind-tokens.json', json(tailwind) + '\n')
+let failed = false
+for (const [file, body] of pending) {
+  if (args.includes('--check')) {
+    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== body) {
+      console.error(`Дрейф: ${path.relative(ROOT, file)}`)
+      failed = true
+    }
+  } else fs.writeFileSync(file, body)
+}
+if (failed) process.exitCode = 1
+else console.log(`Токены проверены/синхронизированы из ${source}`)

@@ -1,4 +1,4 @@
-// Сгенерировано scripts/sync-design-tokens.mjs из egorovdnikita/box-ui@5309aef — ☯︎ Brand ・ Color.
+// Сгенерировано scripts/sync-design-tokens.mjs из Box UI · tokens/box-ui (provenance.json) — ☯︎ Brand ・ Color.
 // Руками не править: перезапустите скрипт.
 // Приложение использует моду Deep: её значения сведены в --grass и соседей в src/index.css.
 
@@ -148,6 +148,14 @@ export const BRAND_COLOR_TOKENS: BrandColorToken[] = [
     }
   },
   {
+    "name": "color/inverse/alpha/24",
+    "byMode": {
+      "Deep": "#6366f13d",
+      "Bright": "#84cc163d",
+      "Monochrome": "#ffffff3d"
+    }
+  },
+  {
     "name": "color/inverse/alpha/48",
     "byMode": {
       "Deep": "#6366f17a",
@@ -196,175 +204,7 @@ export const BRAND_COLOR_TOKENS: BrandColorToken[] = [
     }
   },
   {
-    "name": "color/inverse/alpha/24",
-    "byMode": {
-      "Deep": "#6366f13d",
-      "Bright": "#84cc163d",
-      "Monochrome": "#ffffff3d"
-    }
-  },
-  {
-    "name": "color/control-contrast-alpha/24",
-    "byMode": {
-      "Deep": "#ffffff3d",
-      "Bright": "#00000029",
-      "Monochrome": "#ffffff3d"
-    }
-  },
-  {
-    "name": "color/inverse/control-contrast-alpha/24",
-    "byMode": {
-      "Deep": "#ffffff3d",
-      "Bright": "#00000029",
-      "Monochrome": "#0000003d"
-    }
-  },
-  {
-    "name": "color/control-contrast-alpha/32",
-    "byMode": {
-      "Deep": "#ffffff52",
-      "Bright": "#0000003d",
-      "Monochrome": "#ffffff52"
-    }
-  },
-  {
-    "name": "color/inverse/control-contrast-alpha/32",
-    "byMode": {
-      "Deep": "#ffffff52",
-      "Bright": "#0000003d",
-      "Monochrome": "#00000052"
-    }
-  },
-  {
-    "name": "color/control-contrast-alpha/48",
-    "byMode": {
-      "Deep": "#ffffff7a",
-      "Bright": "#00000052",
-      "Monochrome": "#ffffff7a"
-    }
-  },
-  {
-    "name": "color/inverse/control-contrast-alpha/48",
-    "byMode": {
-      "Deep": "#ffffff7a",
-      "Bright": "#00000052",
-      "Monochrome": "#0000007a"
-    }
-  },
-  {
-    "name": "color/control-contrast-alpha/64",
-    "byMode": {
-      "Deep": "#ffffffa3",
-      "Bright": "#000000a3",
-      "Monochrome": "#ffffffa3"
-    }
-  },
-  {
-    "name": "color/inverse/control-contrast-alpha/64",
-    "byMode": {
-      "Deep": "#ffffffa3",
-      "Bright": "#000000a3",
-      "Monochrome": "#000000a3"
-    }
-  },
-  {
-    "name": "color/control-contrast-alpha/80",
-    "byMode": {
-      "Deep": "#ffffffcc",
-      "Bright": "#000000cc",
-      "Monochrome": "#ffffffcc"
-    }
-  },
-  {
-    "name": "color/inverse/control-contrast-alpha/80",
-    "byMode": {
-      "Deep": "#ffffffcc",
-      "Bright": "#000000cc",
-      "Monochrome": "#000000cc"
-    }
-  },
-  {
-    "name": "color/control-content-on-solid",
-    "byMode": {
-      "Deep": "#4f46e5",
-      "Bright": "#ffffff",
-      "Monochrome": "#000000"
-    }
-  },
-  {
-    "name": "color/inverse/control-content-on-solid",
-    "byMode": {
-      "Deep": "#4f46e5",
-      "Bright": "#ffffff",
-      "Monochrome": "#ffffff"
-    }
-  },
-  {
-    "name": "color/static-fill-hover",
-    "byMode": {
-      "Deep": "#ffffff",
-      "Bright": "#333333",
-      "Monochrome": "#ffffff"
-    }
-  },
-  {
-    "name": "color/static-fill-active",
-    "byMode": {
-      "Deep": "#ffffff",
-      "Bright": "#494949",
-      "Monochrome": "#ffffff"
-    }
-  },
-  {
-    "name": "color/inverse/static-fill-hover",
-    "byMode": {
-      "Deep": "#ffffff",
-      "Bright": "#333333",
-      "Monochrome": "#333333"
-    }
-  },
-  {
-    "name": "color/inverse/static-fill-active",
-    "byMode": {
-      "Deep": "#ffffff",
-      "Bright": "#494949",
-      "Monochrome": "#494949"
-    }
-  },
-  {
-    "name": "color/static-content-hover",
-    "byMode": {
-      "Deep": "#5956eb",
-      "Bright": "#ffffff",
-      "Monochrome": "#000000"
-    }
-  },
-  {
-    "name": "color/static-content-active",
-    "byMode": {
-      "Deep": "#6366f1",
-      "Bright": "#ffffff",
-      "Monochrome": "#000000"
-    }
-  },
-  {
-    "name": "color/inverse/static-content-hover",
-    "byMode": {
-      "Deep": "#5956eb",
-      "Bright": "#ffffff",
-      "Monochrome": "#ffffff"
-    }
-  },
-  {
-    "name": "color/inverse/static-content-active",
-    "byMode": {
-      "Deep": "#6366f1",
-      "Bright": "#ffffff",
-      "Monochrome": "#ffffff"
-    }
-  },
-  {
-    "name": "color/control-contrast-alpha/16",
+    "name": "color/on-solid-alpha/16",
     "byMode": {
       "Deep": "#ffffff29",
       "Bright": "#00000014",
@@ -372,11 +212,171 @@ export const BRAND_COLOR_TOKENS: BrandColorToken[] = [
     }
   },
   {
-    "name": "color/inverse/control-contrast-alpha/16",
+    "name": "color/inverse/on-solid-alpha/16",
     "byMode": {
       "Deep": "#ffffff29",
       "Bright": "#00000014",
       "Monochrome": "#00000029"
+    }
+  },
+  {
+    "name": "color/on-solid-alpha/24",
+    "byMode": {
+      "Deep": "#ffffff3d",
+      "Bright": "#00000029",
+      "Monochrome": "#ffffff3d"
+    }
+  },
+  {
+    "name": "color/inverse/on-solid-alpha/24",
+    "byMode": {
+      "Deep": "#ffffff3d",
+      "Bright": "#00000029",
+      "Monochrome": "#0000003d"
+    }
+  },
+  {
+    "name": "color/on-solid-alpha/32",
+    "byMode": {
+      "Deep": "#ffffff52",
+      "Bright": "#0000003d",
+      "Monochrome": "#ffffff52"
+    }
+  },
+  {
+    "name": "color/inverse/on-solid-alpha/32",
+    "byMode": {
+      "Deep": "#ffffff52",
+      "Bright": "#0000003d",
+      "Monochrome": "#00000052"
+    }
+  },
+  {
+    "name": "color/on-solid-alpha/48",
+    "byMode": {
+      "Deep": "#ffffff7a",
+      "Bright": "#00000052",
+      "Monochrome": "#ffffff7a"
+    }
+  },
+  {
+    "name": "color/inverse/on-solid-alpha/48",
+    "byMode": {
+      "Deep": "#ffffff7a",
+      "Bright": "#00000052",
+      "Monochrome": "#0000007a"
+    }
+  },
+  {
+    "name": "color/on-solid-alpha/64",
+    "byMode": {
+      "Deep": "#ffffffa3",
+      "Bright": "#000000a3",
+      "Monochrome": "#ffffffa3"
+    }
+  },
+  {
+    "name": "color/inverse/on-solid-alpha/64",
+    "byMode": {
+      "Deep": "#ffffffa3",
+      "Bright": "#000000a3",
+      "Monochrome": "#000000a3"
+    }
+  },
+  {
+    "name": "color/on-solid-alpha/80",
+    "byMode": {
+      "Deep": "#ffffffcc",
+      "Bright": "#000000cc",
+      "Monochrome": "#ffffffcc"
+    }
+  },
+  {
+    "name": "color/inverse/on-solid-alpha/80",
+    "byMode": {
+      "Deep": "#ffffffcc",
+      "Bright": "#000000cc",
+      "Monochrome": "#000000cc"
+    }
+  },
+  {
+    "name": "color/static/content/default",
+    "byMode": {
+      "Deep": "#4f46e5",
+      "Bright": "#ffffff",
+      "Monochrome": "#000000"
+    }
+  },
+  {
+    "name": "color/inverse/static/content/default",
+    "byMode": {
+      "Deep": "#4f46e5",
+      "Bright": "#ffffff",
+      "Monochrome": "#ffffff"
+    }
+  },
+  {
+    "name": "color/static/fill/hover",
+    "byMode": {
+      "Deep": "#ffffff",
+      "Bright": "#333333",
+      "Monochrome": "#ffffff"
+    }
+  },
+  {
+    "name": "color/static/fill/active",
+    "byMode": {
+      "Deep": "#ffffff",
+      "Bright": "#494949",
+      "Monochrome": "#ffffff"
+    }
+  },
+  {
+    "name": "color/inverse/static/fill/hover",
+    "byMode": {
+      "Deep": "#ffffff",
+      "Bright": "#333333",
+      "Monochrome": "#333333"
+    }
+  },
+  {
+    "name": "color/inverse/static/fill/active",
+    "byMode": {
+      "Deep": "#ffffff",
+      "Bright": "#494949",
+      "Monochrome": "#494949"
+    }
+  },
+  {
+    "name": "color/static/content/hover",
+    "byMode": {
+      "Deep": "#5956eb",
+      "Bright": "#ffffff",
+      "Monochrome": "#000000"
+    }
+  },
+  {
+    "name": "color/static/content/active",
+    "byMode": {
+      "Deep": "#6366f1",
+      "Bright": "#ffffff",
+      "Monochrome": "#000000"
+    }
+  },
+  {
+    "name": "color/inverse/static/content/hover",
+    "byMode": {
+      "Deep": "#5956eb",
+      "Bright": "#ffffff",
+      "Monochrome": "#ffffff"
+    }
+  },
+  {
+    "name": "color/inverse/static/content/active",
+    "byMode": {
+      "Deep": "#6366f1",
+      "Bright": "#ffffff",
+      "Monochrome": "#ffffff"
     }
   }
 ]

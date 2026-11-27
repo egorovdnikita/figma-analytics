@@ -7,7 +7,7 @@ import { AppIcon } from '@/components/AppIcon'
 function Brand() {
   return (
     <div className="mb-8">
-      <span className="text-[24px] font-semibold tracking-tight text-ink">figma-analytics</span>
+      <span className="text-[length:var(--box-prim-type-typography-font-size-24)] font-semibold tracking-tight text-ink">figma-analytics</span>
     </div>
   )
 }
@@ -42,10 +42,10 @@ export function SetupScreen() {
   return (
     <Layout>
       <Brand />
-      <h1 className="text-[28px] font-bold leading-tight text-ink">
+      <h1 className="text-[length:var(--box-prim-type-typography-font-size-28)] font-bold leading-tight text-ink">
         подключите свой OAuth-клиент
       </h1>
-      <p className="mt-2 text-[14px] leading-relaxed text-muted">
+      <p className="mt-2 text-[length:var(--box-prim-type-typography-font-size-14)] leading-relaxed text-muted">
         figma-analytics работает напрямую с вашим аккаунтом Google — без промежуточного сервера. Нужны
         Client&nbsp;ID и Client&nbsp;Secret десктопного OAuth-клиента. Они хранятся только на этом
         компьютере.
@@ -86,7 +86,7 @@ export function SetupScreen() {
         </Button>
       </div>
 
-      <p className="mt-5 text-[12px] leading-relaxed text-faint">
+      <p className="mt-5 text-[length:var(--box-prim-type-typography-font-size-12)] leading-relaxed text-faint">
         Пошаговая инструкция — в файле docs/google-setup.md репозитория.
       </p>
     </Layout>
@@ -100,10 +100,10 @@ export function SignInScreen() {
   return (
     <Layout>
       <Brand />
-      <h1 className="text-[28px] font-bold leading-tight text-ink">
+      <h1 className="text-[length:var(--box-prim-type-typography-font-size-28)] font-bold leading-tight text-ink">
         вход в figma-analytics
       </h1>
-      <p className="mt-3 text-[14px] leading-relaxed text-muted">
+      <p className="mt-3 text-[length:var(--box-prim-type-typography-font-size-14)] leading-relaxed text-muted">
         Аккаунт Google нужен только для входа и карточки профиля. Приложение не читает ни
         календарь, ни почту, ни диск — аналитика собирается из вашего пространства Figma.
       </p>
@@ -114,7 +114,7 @@ export function SignInScreen() {
           'Данные Google никуда не отправляются и не сохраняются на сервере',
           'Доступ можно отозвать в профиле в один клик',
         ].map((item) => (
-          <li key={item} className="flex items-start gap-2.5 text-[14px] text-ink">
+          <li key={item} className="flex items-start gap-2.5 text-[length:var(--box-prim-type-typography-font-size-14)] text-ink">
             <AppIcon name="ShieldCheck" size={16} className="mt-0.5 shrink-0 text-[var(--grass)]" />
             {item}
           </li>
@@ -140,7 +140,7 @@ export function SignInScreen() {
         <AppIcon name="ArrowRight" size={16} />
       </Button>
 
-      <p className="mt-4 text-[12px] leading-relaxed text-faint">
+      <p className="mt-4 text-[length:var(--box-prim-type-typography-font-size-12)] leading-relaxed text-faint">
         Вход откроется в системном браузере. Токены сохраняются локально и шифруются средствами
         операционной системы.
       </p>

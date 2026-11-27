@@ -1,4 +1,4 @@
-// Сгенерировано scripts/sync-design-tokens.mjs из egorovdnikita/box-ui@5309aef — Primitives ・ Spacing · Rounding · Size · Typography.
+// Сгенерировано scripts/sync-design-tokens.mjs из Box UI · tokens/box-ui (provenance.json) — Primitives ・ Spacing · Rounding · Size · Typography.
 // Руками не править: перезапустите скрипт.
 export const SPACING_SCALE: number[] = [2,4,6,8,10,12,14,16,18,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96]
 

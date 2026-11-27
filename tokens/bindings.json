@@ -1,0 +1,134 @@
+{
+  "canvas": {
+    "ref": "sys-theme:surface/base/fill/page"
+  },
+  "surface": {
+    "ref": "sys-theme:surface/base/fill/raised"
+  },
+  "raised": {
+    "ref": "sys-theme:surface/base/fill/raised"
+  },
+  "sunken": {
+    "ref": "sys-theme:surface/base/fill/layer-subtle"
+  },
+  "line": {
+    "ref": "sys-theme:surface/base/border/default"
+  },
+  "line-strong": {
+    "ref": "sys-theme:surface/base/border/strong"
+  },
+  "line-subtle": {
+    "ref": "sys-theme:surface/base/border/subtle"
+  },
+  "ink": {
+    "ref": "sys-theme:surface/base/content/strong"
+  },
+  "muted": {
+    "ref": "sys-theme:surface/base/content/muted"
+  },
+  "faint": {
+    "ref": "sys-theme:surface/base/content/subtle"
+  },
+  "grass-ink": {
+    "ref": "sys-theme:interaction/accent/soft/content/default"
+  },
+  "selection": {
+    "ref": "sys-theme:interaction/selection/neutral/fill/default"
+  },
+  "danger-ink": {
+    "ref": "sys-theme:status/content/on-surface/default"
+  },
+  "danger-soft": {
+    "ref": "sys-theme:status/fill/soft"
+  },
+  "overlay": {
+    "ref": "sys-theme:surface/base/fill/overlay"
+  },
+  "grass": {
+    "ref": "sys-theme:interaction/accent/solid/fill/default"
+  },
+  "grass-hover": {
+    "ref": "sys-theme:interaction/accent/solid/fill/hover"
+  },
+  "grass-active": {
+    "ref": "sys-theme:interaction/accent/solid/fill/active"
+  },
+  "grass-soft": {
+    "ref": "sys-theme:interaction/accent/soft/fill/default"
+  },
+  "grass-soft-hover": {
+    "ref": "sys-theme:interaction/accent/soft/fill/hover"
+  },
+  "danger": {
+    "ref": "sys-theme:interaction/status/solid/fill/default"
+  },
+  "danger-hover": {
+    "ref": "sys-theme:interaction/status/solid/fill/hover"
+  },
+  "danger-active": {
+    "ref": "sys-theme:interaction/status/solid/fill/active"
+  },
+  "soft": {
+    "ref": "sys-theme:interaction/neutral/grayscale/soft/fill/default"
+  },
+  "soft-hover": {
+    "ref": "sys-theme:interaction/neutral/grayscale/soft/fill/hover"
+  },
+  "soft-active": {
+    "ref": "sys-theme:interaction/neutral/grayscale/soft/fill/active"
+  },
+  "ghost-hover": {
+    "ref": "sys-theme:interaction/ghost/fill/hover"
+  },
+  "ghost-active": {
+    "ref": "sys-theme:interaction/ghost/fill/active"
+  },
+  "outline": {
+    "ref": "sys-theme:interaction/neutral/grayscale/outline/border/default"
+  },
+  "outline-hover": {
+    "ref": "sys-theme:interaction/neutral/grayscale/outline/border/hover"
+  },
+  "lilac": {
+    "ref": "brand-color:color/solid/450",
+    "mode": "Deep"
+  },
+  "lilac-soft": {
+    "ref": "brand-color:color/alpha/8",
+    "mode": "Deep"
+  },
+  "radius-card": {
+    "ref": "brand-rounding:rounding/xl",
+    "mode": "Medium",
+    "unit": "px"
+  },
+  "radius-control": {
+    "ref": "brand-rounding:rounding/m",
+    "mode": "Medium",
+    "unit": "px"
+  },
+  "radius-chip": {
+    "ref": "brand-rounding:rounding/xs",
+    "mode": "Medium",
+    "unit": "px"
+  },
+  "font-body": {
+    "ref": "brand-type:font-family/body",
+    "mode": "Inter Variable",
+    "suffix": ", 'Golos Text', -apple-system, 'Segoe UI', system-ui, sans-serif"
+  },
+  "on-accent": {
+    "ref": "sys-theme:interaction/accent/solid/content/default"
+  },
+  "on-danger": {
+    "ref": "sys-theme:interaction/status/solid/content/default"
+  },
+  "control-thumb": {
+    "ref": "sys-theme:surface/achromatic/light/fill/solid"
+  },
+  "radius-full": {
+    "ref": "brand-rounding:rounding/full",
+    "mode": "Medium",
+    "unit": "px"
+  }
+}

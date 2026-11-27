@@ -85,8 +85,8 @@ export function ChartCard({
     <section className={cn('viz rounded-card bg-surface p-4', className)}>
       <header className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-[14px] font-semibold text-ink">{title}</h3>
-          {subtitle ? <p className="mt-0.5 text-[12px] text-muted">{subtitle}</p> : null}
+          <h3 className="text-[length:var(--box-prim-type-typography-font-size-14)] font-semibold text-ink">{title}</h3>
+          {subtitle ? <p className="mt-0.5 text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">{subtitle}</p> : null}
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {action}
@@ -94,7 +94,7 @@ export function ChartCard({
             <button
               type="button"
               onClick={() => setShowTable((v) => !v)}
-              className="h-7 rounded-chip px-2.5 text-[12px] text-muted hover:bg-[var(--ghost-hover)] hover:text-ink"
+              className="h-7 rounded-chip px-2.5 text-[length:var(--box-prim-type-typography-font-size-12)] text-muted hover:bg-[var(--ghost-hover)] hover:text-ink"
               aria-pressed={showTable}
             >
               {showTable ? 'График' : 'Таблица'}
@@ -118,8 +118,8 @@ export function Legend({ items }: { items: { label: string; color: string }[] })
   return (
     <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
       {items.map((item) => (
-        <li key={item.label} className="flex items-center gap-1.5 text-[12px] text-muted">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: item.color }} aria-hidden />
+        <li key={item.label} className="flex items-center gap-1.5 text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-[var(--box-prim-rounding-rounding-2)]" style={{ background: item.color }} aria-hidden />
           {item.label}
         </li>
       ))}
@@ -140,7 +140,7 @@ function Tooltip({ state, width }: { state: TooltipState | null; width: number }
   const flip = state.x > width * 0.6
   return (
     <div
-      className="pointer-events-none absolute z-10 min-w-[128px] rounded-[10px] bg-[var(--ink)] px-3 py-2 text-[12px] leading-relaxed text-[var(--canvas)] shadow-pop"
+      className="pointer-events-none absolute z-10 min-w-[128px] rounded-[var(--box-prim-rounding-rounding-10)] bg-[var(--ink)] px-3 py-2 text-[length:var(--box-prim-type-typography-font-size-12)] leading-relaxed text-[var(--canvas)] shadow-pop"
       style={{
         left: flip ? undefined : state.x + 12,
         right: flip ? width - state.x + 12 : undefined,
@@ -252,7 +252,7 @@ export function LineChart({
             <p className="mb-0.5 font-medium">{points[clamped]?.label}</p>
             {series.map((s) => (
               <p key={s.name} className="flex items-center gap-1.5 whitespace-nowrap">
-                <span className="h-2 w-2 rounded-[2px]" style={{ background: s.color }} />
+                <span className="h-2 w-2 rounded-[var(--box-prim-rounding-rounding-2)]" style={{ background: s.color }} />
                 {s.name}: {formatValue(s.points[clamped]?.value ?? 0)}
               </p>
             ))}
@@ -287,7 +287,7 @@ export function LineChart({
                 strokeWidth={1}
                 opacity={tick === 0 ? 1 : 0.55}
               />
-              <text x={gutter - 8} y={yAt(tick) + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[10px] [font-variant-numeric:tabular-nums]">
+              <text x={gutter - 8} y={yAt(tick) + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)] [font-variant-numeric:tabular-nums]">
                 {formatValue(tick)}
               </text>
             </g>
@@ -369,7 +369,7 @@ export function LineChart({
                 x={xAt(i)}
                 y={height - 6}
                 textAnchor="middle"
-                className="fill-[var(--viz-muted)] text-[10px]"
+                className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)]"
               >
                 {point.label}
               </text>
@@ -426,7 +426,7 @@ export function StackedBars({
                 strokeWidth={1}
                 opacity={tick === 0 ? 1 : 0.55}
               />
-              <text x={gutter - 8} y={PAD_TOP + plotH - (tick / top) * plotH + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[10px] [font-variant-numeric:tabular-nums]">
+              <text x={gutter - 8} y={PAD_TOP + plotH - (tick / top) * plotH + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)] [font-variant-numeric:tabular-nums]">
                 {formatCompact(tick)}
               </text>
             </g>
@@ -453,7 +453,7 @@ export function StackedBars({
                         <p className="mb-0.5 font-medium">{bucket.label}</p>
                         {series.map((s) => (
                           <p key={s.name} className="flex items-center gap-1.5 whitespace-nowrap">
-                            <span className="h-2 w-2 rounded-[2px]" style={{ background: s.color }} />
+                            <span className="h-2 w-2 rounded-[var(--box-prim-rounding-rounding-2)]" style={{ background: s.color }} />
                             {s.name}: {s.values[i] ?? 0}
                           </p>
                         ))}
@@ -498,7 +498,7 @@ export function StackedBars({
 
           {buckets.map((bucket, i) =>
             i % Math.ceil(buckets.length / 8 || 1) === 0 ? (
-              <text key={bucket.key} x={gutter + i * band + band / 2} y={height - 6} textAnchor="middle" className="fill-[var(--viz-muted)] text-[10px]">
+              <text key={bucket.key} x={gutter + i * band + band / 2} y={height - 6} textAnchor="middle" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)]">
                 {bucket.label}
               </text>
             ) : null,
@@ -530,17 +530,17 @@ export function HBars({
     <div className="space-y-2">
       {items.map((item) => (
         <div key={item.label} className="flex items-center gap-3">
-          <span className="w-[38%] shrink-0 truncate text-[14px] text-ink" title={item.label}>
+          <span className="w-[38%] shrink-0 truncate text-[length:var(--box-prim-type-typography-font-size-14)] text-ink" title={item.label}>
             {item.label}
           </span>
-          <div className="relative h-3 flex-1 overflow-hidden rounded-[4px] bg-[var(--sunken)]">
+          <div className="relative h-3 flex-1 overflow-hidden rounded-[var(--box-prim-rounding-rounding-4)] bg-[var(--sunken)]">
             <div
-              className="h-full rounded-[4px]"
+              className="h-full rounded-[var(--box-prim-rounding-rounding-4)]"
               style={{ width: `${Math.max(2, (item.value / max) * 100)}%`, background: color }}
               title={item.hint}
             />
           </div>
-          <span className="w-12 shrink-0 text-right text-[12px] text-muted [font-variant-numeric:tabular-nums]">
+          <span className="w-12 shrink-0 text-right text-[length:var(--box-prim-type-typography-font-size-12)] text-muted [font-variant-numeric:tabular-nums]">
             {formatValue(item.value)}
           </span>
         </div>
@@ -579,12 +579,12 @@ export function Heatmap({
       <div className="flex flex-col gap-1">
         {rows.map((row, rowIndex) => (
           <div key={row} className="flex items-center gap-1">
-            <span className="w-6 shrink-0 text-[10px] text-muted">{row}</span>
+            <span className="w-6 shrink-0 text-[length:var(--box-prim-type-typography-font-size-10)] text-muted">{row}</span>
             <div className="flex flex-1 gap-1">
               {grid[rowIndex].map((value, hour) => (
                 <div
                   key={hour}
-                  className="h-[18px] flex-1 rounded-[4px] transition-transform hover:scale-[1.12]"
+                  className="h-[var(--box-prim-size-size-18)] flex-1 rounded-[var(--box-prim-rounding-rounding-4)] transition-transform hover:scale-[1.12]"
                   style={{ background: stepColor(value) }}
                   onMouseEnter={(event) => {
                     const parent = (event.currentTarget.offsetParent as HTMLElement) ?? null
@@ -604,7 +604,7 @@ export function Heatmap({
         ))}
         <div className="mt-1 flex items-center gap-1 pl-7">
           {[0, 6, 12, 18, 23].map((hour) => (
-            <span key={hour} className="flex-1 text-[10px] text-muted" style={{ flexGrow: hour === 23 ? 0 : 1 }}>
+            <span key={hour} className="flex-1 text-[length:var(--box-prim-type-typography-font-size-10)] text-muted" style={{ flexGrow: hour === 23 ? 0 : 1 }}>
               {String(hour).padStart(2, '0')}
             </span>
           ))}
@@ -668,10 +668,10 @@ export function Donut({
         ))}
         {centerValue ? (
           <>
-            <text x={radius} y={radius - 2} textAnchor="middle" className="fill-[var(--ink)] text-[32px] [font-family:var(--font-display)]">
+            <text x={radius} y={radius - 2} textAnchor="middle" className="fill-[var(--ink)] text-[length:var(--box-prim-type-typography-font-size-32)] [font-family:var(--font-display)]">
               {centerValue}
             </text>
-            <text x={radius} y={radius + 14} textAnchor="middle" className="fill-[var(--viz-muted)] text-[10px]">
+            <text x={radius} y={radius + 14} textAnchor="middle" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)]">
               {centerLabel}
             </text>
           </>
@@ -679,8 +679,8 @@ export function Donut({
       </svg>
       <ul className="min-w-0 flex-1 space-y-1.5">
         {segments.map((segment) => (
-          <li key={segment.label} className="flex items-center gap-2 text-[14px]">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: segment.color }} />
+          <li key={segment.label} className="flex items-center gap-2 text-[length:var(--box-prim-type-typography-font-size-14)]">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-[var(--box-prim-rounding-rounding-2)]" style={{ background: segment.color }} />
             <span className="min-w-0 flex-1 truncate text-ink">{segment.label}</span>
             <span className="shrink-0 text-muted [font-variant-numeric:tabular-nums]">
               {segment.value} · {total ? Math.round((segment.value / total) * 100) : 0}%
@@ -752,7 +752,7 @@ export function StatTile({
 
   return (
     <div className="viz relative overflow-hidden rounded-card bg-surface p-4">
-      <p className="text-[12px] text-muted">{label}</p>
+      <p className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">{label}</p>
 
       <div className="mt-2 flex items-end justify-between gap-3">
         <p className="font-display display-lg text-ink">{value}</p>
@@ -766,19 +766,19 @@ export function StatTile({
           {/* Дельта — бейдж, а не строка текста: так она читается как отдельная
               величина и не сливается с подписью периода. */}
           <span
-            className="inline-flex h-[22px] shrink-0 items-center gap-1 rounded-chip px-2 text-[12px] font-medium [font-variant-numeric:tabular-nums]"
+            className="inline-flex h-[22px] shrink-0 items-center gap-1 rounded-chip px-2 text-[length:var(--box-prim-type-typography-font-size-12)] font-medium [font-variant-numeric:tabular-nums]"
             style={{ color: tone, background: `color-mix(in srgb, ${tone} 12%, transparent)` }}
           >
             <ArrowGlyph up={value_ > 0} flat={value_ === 0} />
             {value_ > 0 ? '+' : ''}
             {value_.toFixed(0)}%
           </span>
-          {deltaLabel ? <span className="truncate text-[12px] text-faint">{deltaLabel}</span> : null}
+          {deltaLabel ? <span className="truncate text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">{deltaLabel}</span> : null}
         </div>
       ) : delta === null ? (
-        <p className="mt-3.5 text-[12px] text-faint">Нет данных за прошлый период</p>
+        <p className="mt-3.5 text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">Нет данных за прошлый период</p>
       ) : hint ? (
-        <p className="mt-3.5 text-[12px] text-faint">{hint}</p>
+        <p className="mt-3.5 text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">{hint}</p>
       ) : null}
     </div>
   )
@@ -875,9 +875,9 @@ export function EmptyBlock({
           {icon}
         </span>
       ) : null}
-      <p className="text-[14px] font-semibold text-ink">{title}</p>
+      <p className="text-[length:var(--box-prim-type-typography-font-size-14)] font-semibold text-ink">{title}</p>
       {description ? (
-        <p className="max-w-[380px] text-[12px] leading-relaxed text-muted">{description}</p>
+        <p className="max-w-[380px] text-[length:var(--box-prim-type-typography-font-size-12)] leading-relaxed text-muted">{description}</p>
       ) : null}
       {action ? <div className="mt-1">{action}</div> : null}
     </div>
@@ -900,15 +900,15 @@ export function ComparisonBars({
     <div className="space-y-3">
       {items.map((item) => (
         <div key={item.label}>
-          <div className="mb-1 flex items-baseline justify-between text-[14px]">
+          <div className="mb-1 flex items-baseline justify-between text-[length:var(--box-prim-type-typography-font-size-14)]">
             <span className="text-ink">{item.label}</span>
             <span className="text-muted [font-variant-numeric:tabular-nums]">
               {item.current} / {item.previous}
             </span>
           </div>
           <div className="space-y-0.5">
-            <div className="h-2.5 rounded-[4px]" style={{ width: `${Math.max(1, (item.current / max) * 100)}%`, background: 'var(--viz-1)' }} />
-            <div className="h-2.5 rounded-[4px]" style={{ width: `${Math.max(1, (item.previous / max) * 100)}%`, background: 'var(--viz-axis)' }} />
+            <div className="h-2.5 rounded-[var(--box-prim-rounding-rounding-4)]" style={{ width: `${Math.max(1, (item.current / max) * 100)}%`, background: 'var(--viz-1)' }} />
+            <div className="h-2.5 rounded-[var(--box-prim-rounding-rounding-4)]" style={{ width: `${Math.max(1, (item.previous / max) * 100)}%`, background: 'var(--viz-axis)' }} />
           </div>
         </div>
       ))}
@@ -999,7 +999,7 @@ export function CalendarHeatmap({
             {visible.map((_, index) => {
               const label = monthLabels.find((entry) => entry.index === index)
               return (
-                <span key={index} className="w-[12px] shrink-0 text-[10px] text-muted">
+                <span key={index} className="w-[var(--box-prim-size-size-12)] shrink-0 text-[length:var(--box-prim-type-typography-font-size-10)] text-muted">
                   {label ? label.label : ''}
                 </span>
               )
@@ -1007,9 +1007,9 @@ export function CalendarHeatmap({
           </div>
 
           <div className="flex gap-0.5">
-            <div className="flex w-6 shrink-0 flex-col gap-0.5 text-[10px] text-muted">
+            <div className="flex w-6 shrink-0 flex-col gap-0.5 text-[length:var(--box-prim-type-typography-font-size-10)] text-muted">
               {['Пн', '', 'Ср', '', 'Пт', '', 'Вс'].map((label, index) => (
-                <span key={index} className="h-[12px] leading-[12px]">
+                <span key={index} className="h-[var(--box-prim-size-size-12)] leading-[var(--box-prim-type-typography-line-height-12)]">
                   {label}
                 </span>
               ))}
@@ -1020,7 +1020,7 @@ export function CalendarHeatmap({
                 {col.map((cell, rowIndex) => (
                   <div
                     key={rowIndex}
-                    className="h-[12px] w-[12px] shrink-0 rounded-[2px]"
+                    className="h-[var(--box-prim-size-size-12)] w-[var(--box-prim-size-size-12)] shrink-0 rounded-[var(--box-prim-rounding-rounding-2)]"
                     style={{ background: cell ? step(cell.count) : 'transparent' }}
                     onMouseEnter={(event) => {
                       if (!cell) return
@@ -1042,11 +1042,11 @@ export function CalendarHeatmap({
         </div>
       </div>
 
-      <div className="mt-2 flex items-center gap-1.5 text-[10px] text-muted">
+      <div className="mt-2 flex items-center gap-1.5 text-[length:var(--box-prim-type-typography-font-size-10)] text-muted">
         <span>меньше</span>
         {['var(--viz-seq-0)', 'var(--viz-seq-1)', 'var(--viz-seq-2)', 'var(--viz-seq-3)', 'var(--viz-seq-4)', 'var(--viz-seq-5)', 'var(--viz-seq-6)'].map(
           (color) => (
-            <span key={color} className="h-[10px] w-[10px] rounded-[2px]" style={{ background: color }} />
+            <span key={color} className="h-[var(--box-prim-size-size-10)] w-[var(--box-prim-size-size-10)] rounded-[var(--box-prim-rounding-rounding-2)]" style={{ background: color }} />
           ),
         )}
         <span>больше</span>
@@ -1091,7 +1091,7 @@ export function BumpChart({
           {Array.from({ length: depth }, (_, index) => index + 1).map((rank) => (
             <g key={rank}>
               <line x1={gutter} x2={gutter + plotW} y1={yAt(rank)} y2={yAt(rank)} stroke="var(--viz-grid)" strokeWidth={1} />
-              <text x={gutter - 6} y={yAt(rank) + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[10px]">
+              <text x={gutter - 6} y={yAt(rank) + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)]">
                 {rank}
               </text>
             </g>
@@ -1140,7 +1140,7 @@ export function BumpChart({
                 <text
                   x={xAt(entry.points.length - 1) + 8}
                   y={yAt(entry.points[entry.points.length - 1]?.rank ?? 1) + 3.5}
-                  className="fill-[var(--ink)] text-[10px]"
+                  className="fill-[var(--ink)] text-[length:var(--box-prim-type-typography-font-size-10)]"
                 >
                   {entry.handle.length > 13 ? `${entry.handle.slice(0, 12)}…` : entry.handle}
                 </text>
@@ -1150,7 +1150,7 @@ export function BumpChart({
 
           {buckets.map((label, i) =>
             i % Math.ceil(buckets.length / 6 || 1) === 0 ? (
-              <text key={label + i} x={xAt(i)} y={height - 6} textAnchor="middle" className="fill-[var(--viz-muted)] text-[10px]">
+              <text key={label + i} x={xAt(i)} y={height - 6} textAnchor="middle" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)]">
                 {label}
               </text>
             ) : null,
@@ -1202,13 +1202,13 @@ export function ScatterPlot({
           {ticksY.map((tick) => (
             <g key={`y${tick}`}>
               <line x1={gutter} x2={gutter + plotW} y1={yAt(tick)} y2={yAt(tick)} stroke="var(--viz-grid)" strokeWidth={1} />
-              <text x={gutter - 6} y={yAt(tick) + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[10px] [font-variant-numeric:tabular-nums]">
+              <text x={gutter - 6} y={yAt(tick) + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)] [font-variant-numeric:tabular-nums]">
                 {formatCompact(tick)}
               </text>
             </g>
           ))}
           {ticksX.map((tick) => (
-            <text key={`x${tick}`} x={xAt(tick)} y={height - 6} textAnchor="middle" className="fill-[var(--viz-muted)] text-[10px] [font-variant-numeric:tabular-nums]">
+            <text key={`x${tick}`} x={xAt(tick)} y={height - 6} textAnchor="middle" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)] [font-variant-numeric:tabular-nums]">
               {formatCompact(tick)}
             </text>
           ))}
@@ -1240,7 +1240,7 @@ export function ScatterPlot({
       ) : (
         <div style={{ height }} />
       )}
-      <p className="mt-1 text-[12px] text-muted">
+      <p className="mt-1 text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">
         по горизонтали — {xLabel}, по вертикали — {yLabel}
       </p>
       <Tooltip state={tooltip} width={width} />
@@ -1261,11 +1261,11 @@ export function SmallMultiples({
     <div className="grid grid-cols-2 gap-x-4 gap-y-2">
       {items.map((item) => (
         <div key={item.label} className="flex items-center gap-2">
-          <span className="w-[38%] shrink-0 truncate text-[12px] text-ink" title={item.label}>
+          <span className="w-[38%] shrink-0 truncate text-[length:var(--box-prim-type-typography-font-size-12)] text-ink" title={item.label}>
             {item.label}
           </span>
           <Sparkline values={item.values} color={color} width={96} height={24} />
-          <span className="ml-auto text-[12px] text-muted [font-variant-numeric:tabular-nums]">{item.total}</span>
+          <span className="ml-auto text-[length:var(--box-prim-type-typography-font-size-12)] text-muted [font-variant-numeric:tabular-nums]">{item.total}</span>
         </div>
       ))}
     </div>
@@ -1299,7 +1299,7 @@ export function YearMonthGrid({
 
   return (
     <div ref={ref} className="relative">
-      <div className="flex gap-1 pl-10 text-[10px] text-muted">
+      <div className="flex gap-1 pl-10 text-[length:var(--box-prim-type-typography-font-size-10)] text-muted">
         {MONTHS_SHORT.map((month) => (
           <span key={month} className="flex-1 text-center">
             {month}
@@ -1309,11 +1309,11 @@ export function YearMonthGrid({
       <div className="mt-1 space-y-1">
         {rows.map((row) => (
           <div key={row.year} className="flex items-center gap-1">
-            <span className="w-9 shrink-0 text-[10px] text-muted [font-variant-numeric:tabular-nums]">{row.year}</span>
+            <span className="w-9 shrink-0 text-[length:var(--box-prim-type-typography-font-size-10)] text-muted [font-variant-numeric:tabular-nums]">{row.year}</span>
             {row.months.map((value, month) => (
               <div
                 key={month}
-                className="h-7 flex-1 rounded-[4px]"
+                className="h-7 flex-1 rounded-[var(--box-prim-rounding-rounding-4)]"
                 style={{ background: step(value) }}
                 onMouseEnter={(event) => {
                   const parent = event.currentTarget.closest('.relative') as HTMLElement | null
@@ -1404,7 +1404,7 @@ export function HealthRing({
           x={radius}
           y={radius - 2}
           textAnchor="middle"
-          className="fill-[var(--ink)] text-[44px] [font-family:var(--font-display)]"
+          className="fill-[var(--ink)] text-[length:var(--box-prim-type-typography-font-size-44)] [font-family:var(--font-display)]"
           transform={`rotate(90 ${radius} ${radius})`}
         >
           {Math.round(score)}
@@ -1413,7 +1413,7 @@ export function HealthRing({
           x={radius}
           y={radius + 16}
           textAnchor="middle"
-          className="fill-[var(--viz-muted)] text-[10px]"
+          className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)]"
           transform={`rotate(90 ${radius} ${radius})`}
         >
           из 100
@@ -1423,7 +1423,7 @@ export function HealthRing({
       <ul className="min-w-0 flex-1 space-y-2">
         {factors.map((factor) => (
           <li key={factor.key}>
-            <div className="mb-1 flex items-baseline justify-between gap-2 text-[14px]">
+            <div className="mb-1 flex items-baseline justify-between gap-2 text-[length:var(--box-prim-type-typography-font-size-14)]">
               <span className="truncate text-ink">{factor.label}</span>
               <span className="shrink-0 text-muted [font-variant-numeric:tabular-nums]">
                 {Math.round(factor.score)}
@@ -1439,7 +1439,7 @@ export function HealthRing({
                 }}
               />
             </div>
-            <p className="mt-0.5 truncate text-[12px] text-faint" title={factor.detail}>
+            <p className="mt-0.5 truncate text-[length:var(--box-prim-type-typography-font-size-12)] text-faint" title={factor.detail}>
               {factor.detail}
             </p>
           </li>
@@ -1468,7 +1468,7 @@ export function Histogram({
   const [tooltip, setTooltip] = useState<TooltipState | null>(null)
 
   if (values.length === 0) {
-    return <p className="text-[12px] text-muted">Недостаточно данных</p>
+    return <p className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">Недостаточно данных</p>
   }
 
   const max = Math.max(...values)
@@ -1507,7 +1507,7 @@ export function Histogram({
                 x={gutter - 6}
                 y={PAD_TOP + plotH - (tick / peak) * plotH + 3.5}
                 textAnchor="end"
-                className="fill-[var(--viz-muted)] text-[10px] [font-variant-numeric:tabular-nums]"
+                className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)] [font-variant-numeric:tabular-nums]"
               >
                 {tick}
               </text>
@@ -1545,7 +1545,7 @@ export function Histogram({
               x={gutter + index * band + band / 2}
               y={height - 6}
               textAnchor="middle"
-              className="fill-[var(--viz-muted)] text-[10px]"
+              className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)]"
             >
               {formatBin ? formatBin(min + index * step) : (min + index * step).toFixed(0)}
             </text>
@@ -1628,7 +1628,7 @@ export function ForecastChart({
           {ticks.map((tick) => (
             <g key={tick}>
               <line x1={gutter} x2={gutter + plotW} y1={yAt(tick)} y2={yAt(tick)} stroke="var(--viz-grid)" strokeWidth={1} />
-              <text x={gutter - 6} y={yAt(tick) + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[10px] [font-variant-numeric:tabular-nums]">
+              <text x={gutter - 6} y={yAt(tick) + 3.5} textAnchor="end" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)] [font-variant-numeric:tabular-nums]">
                 {formatCompact(tick)}
               </text>
             </g>
@@ -1642,7 +1642,7 @@ export function ForecastChart({
 
           {points.map((point, index) =>
             index % Math.ceil(points.length / 7 || 1) === 0 ? (
-              <text key={index} x={xAt(index)} y={height - 6} textAnchor="middle" className="fill-[var(--viz-muted)] text-[10px]">
+              <text key={index} x={xAt(index)} y={height - 6} textAnchor="middle" className="fill-[var(--viz-muted)] text-[length:var(--box-prim-type-typography-font-size-10)]">
                 {point.label}
               </text>
             ) : null,
@@ -1683,7 +1683,7 @@ export function CohortGrid({
     <div ref={ref} className="relative">
       <div className="scroll-thin overflow-x-auto">
         <div className="min-w-[520px]">
-          <div className="mb-1 flex gap-1 pl-[104px] text-[10px] text-muted">
+          <div className="mb-1 flex gap-1 pl-[104px] text-[length:var(--box-prim-type-typography-font-size-10)] text-muted">
             {Array.from({ length: months }, (_, index) => (
               <span key={index} className="flex-1 text-center">
                 +{index}
@@ -1693,16 +1693,16 @@ export function CohortGrid({
           <div className="space-y-1">
             {rows.map((row) => (
               <div key={row.cohort} className="flex items-center gap-1">
-                <span className="w-[64px] shrink-0 text-[12px] text-ink [font-variant-numeric:tabular-nums]">
+                <span className="w-[var(--box-prim-size-size-64)] shrink-0 text-[length:var(--box-prim-type-typography-font-size-12)] text-ink [font-variant-numeric:tabular-nums]">
                   {row.cohort}
                 </span>
-                <span className="w-[36px] shrink-0 text-right text-[12px] text-muted [font-variant-numeric:tabular-nums]">
+                <span className="w-[var(--box-prim-size-size-36)] shrink-0 text-right text-[length:var(--box-prim-type-typography-font-size-12)] text-muted [font-variant-numeric:tabular-nums]">
                   {row.size}
                 </span>
                 {row.cells.slice(0, months).map((cell, index) => (
                   <div
                     key={index}
-                    className="h-7 flex-1 rounded-[4px]"
+                    className="h-7 flex-1 rounded-[var(--box-prim-rounding-rounding-4)]"
                     style={{ background: step(cell) }}
                     onMouseEnter={(event) => {
                       if (cell === null) return
@@ -1746,7 +1746,7 @@ export function NetworkGraph({
   const [tooltip, setTooltip] = useState<TooltipState | null>(null)
 
   if (nodes.length === 0) {
-    return <p className="text-[12px] text-muted">Недостаточно данных для графа</p>
+    return <p className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">Недостаточно данных для графа</p>
   }
 
   // Раскладка по кругу: детерминированная и читаемая, в отличие от
@@ -1817,7 +1817,7 @@ export function NetworkGraph({
                   x={position.x}
                   y={position.y + r + 12}
                   textAnchor="middle"
-                  className="fill-[var(--ink)] text-[10px]"
+                  className="fill-[var(--ink)] text-[length:var(--box-prim-type-typography-font-size-10)]"
                 >
                   {node.handle.length > 12 ? `${node.handle.slice(0, 11)}…` : node.handle}
                 </text>
@@ -1845,18 +1845,18 @@ export function StageFunnel({
     <div className="space-y-2">
       {stages.map((stage) => (
         <div key={stage.label}>
-          <div className="mb-1 flex items-baseline justify-between text-[14px]">
+          <div className="mb-1 flex items-baseline justify-between text-[length:var(--box-prim-type-typography-font-size-14)]">
             <span className="flex items-center gap-1.5 text-ink">
-              <span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: stage.color }} />
+              <span className="h-2.5 w-2.5 rounded-[var(--box-prim-rounding-rounding-2)]" style={{ background: stage.color }} />
               {stage.label}
             </span>
             <span className="text-muted [font-variant-numeric:tabular-nums]">
               {stage.value} · {total > 0 ? Math.round((stage.value / total) * 100) : 0}%
             </span>
           </div>
-          <div className="h-3 overflow-hidden rounded-[4px] bg-[var(--sunken)]">
+          <div className="h-3 overflow-hidden rounded-[var(--box-prim-rounding-rounding-4)] bg-[var(--sunken)]">
             <div
-              className="h-full rounded-[4px]"
+              className="h-full rounded-[var(--box-prim-rounding-rounding-4)]"
               style={{
                 width: stage.value > 0 && total > 0 ? `${Math.max(2, (stage.value / total) * 100)}%` : '0%',
                 background: stage.color,

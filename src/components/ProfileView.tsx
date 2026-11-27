@@ -40,7 +40,7 @@ export function ProfileView() {
         <button
           type="button"
           onClick={() => setScreen('figma')}
-          className="flex items-center gap-2 py-1 text-[12px] text-muted transition-colors hover:text-ink"
+          className="flex items-center gap-2 py-1 text-[length:var(--box-prim-type-typography-font-size-12)] text-muted transition-colors hover:text-ink"
         >
           <AppIcon name="ArrowLeft" size={16} />
           к аналитике
@@ -50,10 +50,10 @@ export function ProfileView() {
           <div className="flex items-center gap-4">
             <Avatar src={profile?.picture} name={profile?.name} size={64} />
             <div className="min-w-0">
-              <h2 className="truncate text-[24px] font-bold leading-tight text-ink">
+              <h2 className="truncate text-[length:var(--box-prim-type-typography-font-size-24)] font-bold leading-tight text-ink">
                 {profile?.name ?? 'Аккаунт не подключён'}
               </h2>
-              <p className="truncate text-[14px] text-muted">{profile?.email}</p>
+              <p className="truncate text-[length:var(--box-prim-type-typography-font-size-14)] text-muted">{profile?.email}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {profile?.email_verified ? <Chip tone="grass">Почта подтверждена</Chip> : null}
                 {profile?.hd ? <Chip tone="lilac">{profile.hd}</Chip> : null}
@@ -122,7 +122,7 @@ export function ProfileView() {
               />
             </Row>
             <Row label="Сейчас применена">
-              <span className="text-[12px] text-muted">
+              <span className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">
                 {resolvedTheme === 'dark' ? 'тёмная' : 'светлая'}
               </span>
             </Row>
@@ -163,7 +163,7 @@ export function ProfileView() {
               value={appInfo?.storage.encrypted ? 'зашифровано системой' : 'без шифрования'}
             />
           </div>
-          <p className="mt-3 break-all text-[12px] text-faint">{appInfo?.storage.directory}</p>
+          <p className="mt-3 break-all text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">{appInfo?.storage.directory}</p>
         </Card>
       </div>
 
@@ -189,7 +189,7 @@ export function ProfileView() {
           </>
         }
       >
-        <p className="pb-4 text-[14px] leading-relaxed text-muted">
+        <p className="pb-4 text-[length:var(--box-prim-type-typography-font-size-14)] leading-relaxed text-muted">
           figma-analytics удалит сохранённые токены и отзовёт разрешение на стороне Google.
           Аккаунт и его данные останутся без изменений — приложение просто перестанет вас узнавать,
           и для входа понадобится подключить Google заново.
@@ -202,7 +202,7 @@ export function ProfileView() {
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-card bg-surface p-6">
-      <h3 className="mb-4 text-[14px] font-semibold text-ink">{title}</h3>
+      <h3 className="mb-4 text-[length:var(--box-prim-type-typography-font-size-14)] font-semibold text-ink">{title}</h3>
       {children}
     </section>
   )
@@ -211,7 +211,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <span className="text-[14px] text-ink">{label}</span>
+      <span className="text-[length:var(--box-prim-type-typography-font-size-14)] text-ink">{label}</span>
       {children}
     </div>
   )
@@ -220,8 +220,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div className={cn('rounded-control bg-[var(--sunken)] px-3.5 py-2.5')}>
-      <div className="text-[12px] text-muted">{label}</div>
-      <div className="truncate text-[14px] text-ink">{value}</div>
+      <div className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">{label}</div>
+      <div className="truncate text-[length:var(--box-prim-type-typography-font-size-14)] text-ink">{value}</div>
     </div>
   )
 }

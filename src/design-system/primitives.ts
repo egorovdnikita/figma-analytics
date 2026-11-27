@@ -1,4 +1,4 @@
-// Сгенерировано scripts/sync-design-tokens.mjs из egorovdnikita/box-ui@5309aef — ◉ Primitives ・ Color.
+// Сгенерировано scripts/sync-design-tokens.mjs из Box UI · tokens/box-ui (provenance.json) — ◉ Primitives ・ Color.
 // Руками не править: перезапустите скрипт.
 export interface PrimitiveStep { step: string; hex: string }
 export interface PrimitiveHue { name: string; solid: PrimitiveStep[]; alpha: PrimitiveStep[] }

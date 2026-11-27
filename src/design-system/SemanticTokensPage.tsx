@@ -19,18 +19,18 @@ function Row({
         display: 'grid',
         gridTemplateColumns: '1fr 90px 90px',
         alignItems: 'center',
-        gap: 12,
-        padding: '6px 0',
+        gap: "var(--box-prim-spacing-spacing-12)",
+        padding: "var(--box-prim-spacing-spacing-6) 0",
         borderBottom: '1px solid var(--line)',
       }}
     >
       <code style={{ font: '400 12px/1.4 monospace', color: 'var(--ink)' }}>{name}</code>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: "var(--box-prim-spacing-spacing-6)" }}>
         <span
           style={{
-            width: 18,
-            height: 18,
-            borderRadius: 4,
+            width: "var(--box-prim-size-size-18)",
+            height: "var(--box-prim-size-size-18)",
+            borderRadius: "var(--box-prim-rounding-rounding-4)",
             background: light,
             border: '1px solid var(--line)',
             flexShrink: 0,
@@ -39,12 +39,12 @@ function Row({
         />
         <span style={{ font: '400 10px/1.3 var(--font-body)', color: 'var(--faint)' }}>{light}</span>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: "var(--box-prim-spacing-spacing-6)" }}>
         <span
           style={{
-            width: 18,
-            height: 18,
-            borderRadius: 4,
+            width: "var(--box-prim-size-size-18)",
+            height: "var(--box-prim-size-size-18)",
+            borderRadius: "var(--box-prim-rounding-rounding-4)",
             background: dark,
             border: '1px solid var(--line)',
             flexShrink: 0,
@@ -60,7 +60,7 @@ function Row({
 export function SemanticTokensPage() {
   return (
     <div>
-      <p style={{ font: '400 13px/1.6 var(--font-body)', color: 'var(--muted)', marginBottom: 16 }}>
+      <p style={{ font: '400 13px/1.6 var(--font-body)', color: 'var(--muted)', marginBottom: "var(--box-prim-spacing-spacing-16)" }}>
         Figma Analytics | Tokens — коллекция <code>Mode</code> (Light/Dark), как показано в Figma:
         пять пространств имён (background, content, border, control, interactive), каждый
         токен — алиас на примитив. Значения здесь — то, что задано в самом Figma-файле
@@ -69,12 +69,12 @@ export function SemanticTokensPage() {
         «Color» (см. страницу «Обзор»).
       </p>
       {SEMANTIC_GROUPS.map((group) => (
-        <div key={group.namespace} style={{ marginBottom: 24 }}>
+        <div key={group.namespace} style={{ marginBottom: "var(--box-prim-spacing-spacing-24)" }}>
           <h3
             style={{
               font: '700 14px/1.4 var(--font-body)',
               color: 'var(--ink)',
-              marginBottom: 8,
+              marginBottom: "var(--box-prim-spacing-spacing-8)",
               textTransform: 'capitalize',
             }}
           >
@@ -84,10 +84,10 @@ export function SemanticTokensPage() {
             style={{
               display: 'grid',
               gridTemplateColumns: '1fr 90px 90px',
-              gap: 12,
+              gap: "var(--box-prim-spacing-spacing-12)",
               font: '600 11px/1.4 var(--font-body)',
               color: 'var(--faint)',
-              paddingBottom: 4,
+              paddingBottom: "var(--box-prim-spacing-spacing-4)",
             }}
           >
             <span>token</span>

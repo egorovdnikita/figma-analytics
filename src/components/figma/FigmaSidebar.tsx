@@ -56,11 +56,11 @@ export function FigmaSidebar<T extends string>({
         <button
           type="button"
           onClick={onOpenPalette}
-          className="flex h-10 w-full items-center gap-2 whitespace-nowrap rounded-control bg-surface px-3 text-[12px] text-muted transition-colors hover:text-ink"
+          className="flex h-10 w-full items-center gap-2 whitespace-nowrap rounded-control bg-surface px-3 text-[length:var(--box-prim-type-typography-font-size-12)] text-muted transition-colors hover:text-ink"
         >
           <AppIcon name="Search" size={16} className="shrink-0" />
           Поиск
-          <kbd className="ml-auto shrink-0 rounded-chip bg-[var(--sunken)] px-1.5 py-0.5 text-[12px]">⌘K</kbd>
+          <kbd className="ml-auto shrink-0 rounded-chip bg-[var(--sunken)] px-1.5 py-0.5 text-[length:var(--box-prim-type-typography-font-size-12)]">⌘K</kbd>
         </button>
       </div>
 
@@ -71,7 +71,7 @@ export function FigmaSidebar<T extends string>({
         <nav className="space-y-3">
           {Object.entries(groups).map(([group, items]) => (
             <section key={group} className="rounded-card bg-surface p-2">
-              <h3 className="mb-1 pl-2 text-[12px] font-semibold text-faint">{group}</h3>
+              <h3 className="mb-1 pl-2 text-[length:var(--box-prim-type-typography-font-size-12)] font-semibold text-faint">{group}</h3>
               <div className="space-y-0.5">
                 {items.map((item) => (
                   <button
@@ -79,7 +79,7 @@ export function FigmaSidebar<T extends string>({
                     type="button"
                     onClick={() => onSection(item.value)}
                     className={cn(
-                      'flex h-9 w-full items-center gap-2.5 rounded-control px-2 text-[14px] font-medium transition-colors',
+                      'flex h-9 w-full items-center gap-2.5 rounded-control px-2 text-[length:var(--box-prim-type-typography-font-size-14)] font-medium transition-colors',
                       section === item.value && selectedFileKey === null
                         ? 'bg-[var(--sunken)] text-ink'
                         : 'text-faint hover:bg-[var(--ghost-hover)] hover:text-ink',
@@ -96,7 +96,7 @@ export function FigmaSidebar<T extends string>({
 
         {pinned.length > 0 ? (
           <section className="mt-3 rounded-card bg-surface p-2">
-            <h3 className="mb-1 pl-2 text-[12px] font-semibold text-faint">Закреплённые</h3>
+            <h3 className="mb-1 pl-2 text-[length:var(--box-prim-type-typography-font-size-12)] font-semibold text-faint">Закреплённые</h3>
             <div className="space-y-0.5">
               {pinned.map((file) => (
                 <div key={file.key} className="group flex items-center rounded-control hover:bg-[var(--ghost-hover)]">
@@ -104,7 +104,7 @@ export function FigmaSidebar<T extends string>({
                     type="button"
                     onClick={() => onSelectFile(file.key, file.name)}
                     className={cn(
-                      'flex h-8 min-w-0 flex-1 items-center gap-1.5 px-2 text-left text-[14px] transition-colors',
+                      'flex h-8 min-w-0 flex-1 items-center gap-1.5 px-2 text-left text-[length:var(--box-prim-type-typography-font-size-14)] transition-colors',
                       selectedFileKey === file.key ? 'text-ink' : 'text-muted',
                     )}
                     title={file.name}
@@ -128,7 +128,7 @@ export function FigmaSidebar<T extends string>({
 
         <section className="mt-3 rounded-card bg-surface p-2">
           <div className="mb-1 flex items-center justify-between pl-2">
-            <h3 className="text-[12px] font-semibold text-faint">Команды</h3>
+            <h3 className="text-[length:var(--box-prim-type-typography-font-size-12)] font-semibold text-faint">Команды</h3>
             <button
               type="button"
               onClick={() => setModalOpen(true)}
@@ -145,7 +145,7 @@ export function FigmaSidebar<T extends string>({
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
               placeholder="Фильтр по дереву…"
-              className="h-9 bg-[var(--sunken)] text-[14px]"
+              className="h-9 bg-[var(--sunken)] text-[length:var(--box-prim-type-typography-font-size-14)]"
             />
           </div>
 
@@ -153,7 +153,7 @@ export function FigmaSidebar<T extends string>({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="mt-1 w-full rounded-control px-3 py-4 text-[12px] leading-relaxed text-muted hover:bg-[var(--ghost-hover)] hover:text-ink"
+              className="mt-1 w-full rounded-control px-3 py-4 text-[length:var(--box-prim-type-typography-font-size-12)] leading-relaxed text-muted hover:bg-[var(--ghost-hover)] hover:text-ink"
             >
               Команд пока нет.
               <br />
@@ -233,7 +233,7 @@ function TeamNode({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="flex h-8 flex-1 items-center gap-1.5 px-1.5 text-[14px] font-medium text-ink"
+          className="flex h-8 flex-1 items-center gap-1.5 px-1.5 text-[length:var(--box-prim-type-typography-font-size-14)] font-medium text-ink"
         >
           <AppIcon name={expanded ? 'ChevronDown' : 'ChevronRight'} size={16} className="text-faint" />
           <span className="truncate">{team.label || team.id}</span>
@@ -305,7 +305,7 @@ function ProjectNode({
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="flex h-8 w-full items-center gap-1.5 rounded-control px-1.5 text-[12px] text-muted hover:bg-[var(--ghost-hover)] hover:text-ink"
+        className="flex h-8 w-full items-center gap-1.5 rounded-control px-1.5 text-[length:var(--box-prim-type-typography-font-size-12)] text-muted hover:bg-[var(--ghost-hover)] hover:text-ink"
       >
         <AppIcon name={expanded ? 'ChevronDown' : 'ChevronRight'} size={16} className="text-faint" />
         <span className="truncate">{project.name}</span>
@@ -318,7 +318,7 @@ function ProjectNode({
               <Spinner className="h-3 w-3" />
             </div>
           ) : (visibleFiles ?? []).length === 0 ? (
-            <p className="px-1.5 py-1 text-[12px] text-faint">Файлов нет</p>
+            <p className="px-1.5 py-1 text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">Файлов нет</p>
           ) : (
             (visibleFiles ?? []).map((file) => (
               <button
@@ -326,7 +326,7 @@ function ProjectNode({
                 type="button"
                 onClick={() => onSelectFile(file.key, file.name)}
                 className={cn(
-                  'flex h-8 w-full items-center gap-1.5 rounded-control px-1.5 text-left text-[14px] transition-colors',
+                  'flex h-8 w-full items-center gap-1.5 rounded-control px-1.5 text-left text-[length:var(--box-prim-type-typography-font-size-14)] transition-colors',
                   selectedFileKey === file.key
                     ? 'bg-[var(--sunken)] text-ink'
                     : 'text-muted hover:bg-[var(--ghost-hover)] hover:text-ink',

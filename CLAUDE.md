@@ -38,7 +38,7 @@ CI: `.github/workflows/storybook.yml` — проверка покрытия и �
 ## Правила для агентов
 
 - Renderer не видит токены: все обращения к Figma и Google — через IPC в main-процессе. Не обходи это.
-- Токены, цвета и иконки — из box-ui через `npm run tokens:sync`; страницы токенов руками не правь. Рантайм-значения — в `src/index.css`.
+- Токены и цвета — из Box UI: `npm run tokens:update` читает соседний checkout; `tokens:sync` генерирует из snapshot, `tokens:check` проверяет дрейф. Генерацию в `src/design-system/` руками не правь. Runtime aliases — `tokens/bindings.json`, локальные исключения — `src/index.css` и `docs/TOKENS.md`. Иконки этот синк не меняет.
 - Новый компонент в `src/components/ui/` — сразу с историей `*.stories.tsx`, иначе упадёт `storybook:coverage` в CI.
 - Иконки только размеров `size/base/*` (16–48), это проверяет тип `IconSize`.
 - Не добавляй сервер и chart-библиотеки без прямой просьбы.

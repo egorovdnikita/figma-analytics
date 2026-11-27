@@ -1,0 +1,143 @@
+{
+  "spacing": {
+    "0": "0px",
+    "1": "var(--box-prim-spacing-spacing-4)",
+    "2": "var(--box-prim-spacing-spacing-8)",
+    "3": "var(--box-prim-spacing-spacing-12)",
+    "4": "var(--box-prim-spacing-spacing-16)",
+    "5": "var(--box-prim-spacing-spacing-20)",
+    "6": "var(--box-prim-spacing-spacing-24)",
+    "7": "var(--box-prim-spacing-spacing-28)",
+    "8": "var(--box-prim-spacing-spacing-32)",
+    "9": "var(--box-prim-spacing-spacing-36)",
+    "10": "var(--box-prim-spacing-spacing-40)",
+    "11": "var(--box-prim-spacing-spacing-44)",
+    "12": "var(--box-prim-spacing-spacing-48)",
+    "14": "var(--box-prim-spacing-spacing-56)",
+    "16": "var(--box-prim-spacing-spacing-64)",
+    "20": "var(--box-prim-spacing-spacing-80)",
+    "24": "var(--box-prim-spacing-spacing-96)",
+    "28": "7rem",
+    "32": "8rem",
+    "36": "9rem",
+    "40": "10rem",
+    "44": "11rem",
+    "48": "12rem",
+    "52": "13rem",
+    "56": "14rem",
+    "60": "15rem",
+    "64": "16rem",
+    "72": "18rem",
+    "80": "20rem",
+    "96": "24rem",
+    "px": "1px",
+    "0.5": "var(--box-prim-spacing-spacing-2)",
+    "1.5": "var(--box-prim-spacing-spacing-6)",
+    "2.5": "var(--box-prim-spacing-spacing-10)",
+    "3.5": "var(--box-prim-spacing-spacing-14)"
+  },
+  "borderRadius": {
+    "none": "var(--box-prim-rounding-rounding-0)",
+    "sm": "var(--box-prim-rounding-rounding-2)",
+    "DEFAULT": "var(--box-prim-rounding-rounding-4)",
+    "md": "var(--box-prim-rounding-rounding-6)",
+    "lg": "var(--box-prim-rounding-rounding-8)",
+    "xl": "var(--box-prim-rounding-rounding-12)",
+    "2xl": "var(--box-prim-rounding-rounding-16)",
+    "3xl": "var(--box-prim-rounding-rounding-24)",
+    "full": "9999px"
+  },
+  "fontSize": {
+    "xs": [
+      "var(--box-prim-type-typography-font-size-12)",
+      {
+        "lineHeight": "var(--box-prim-type-typography-line-height-16)"
+      }
+    ],
+    "sm": [
+      "var(--box-prim-type-typography-font-size-14)",
+      {
+        "lineHeight": "var(--box-prim-type-typography-line-height-20)"
+      }
+    ],
+    "base": [
+      "var(--box-prim-type-typography-font-size-16)",
+      {
+        "lineHeight": "var(--box-prim-type-typography-line-height-24)"
+      }
+    ],
+    "lg": [
+      "1.125rem",
+      {
+        "lineHeight": "var(--box-prim-type-typography-line-height-28)"
+      }
+    ],
+    "xl": [
+      "var(--box-prim-type-typography-font-size-20)",
+      {
+        "lineHeight": "var(--box-prim-type-typography-line-height-28)"
+      }
+    ],
+    "2xl": [
+      "var(--box-prim-type-typography-font-size-24)",
+      {
+        "lineHeight": "var(--box-prim-type-typography-line-height-32)"
+      }
+    ],
+    "3xl": [
+      "1.875rem",
+      {
+        "lineHeight": "var(--box-prim-type-typography-line-height-36)"
+      }
+    ],
+    "4xl": [
+      "var(--box-prim-type-typography-font-size-36)",
+      {
+        "lineHeight": "var(--box-prim-type-typography-line-height-40)"
+      }
+    ],
+    "5xl": [
+      "var(--box-prim-type-typography-font-size-48)",
+      {
+        "lineHeight": "1"
+      }
+    ],
+    "6xl": [
+      "var(--box-prim-type-typography-font-size-60)",
+      {
+        "lineHeight": "1"
+      }
+    ],
+    "7xl": [
+      "var(--box-prim-type-typography-font-size-72)",
+      {
+        "lineHeight": "1"
+      }
+    ],
+    "8xl": [
+      "var(--box-prim-type-typography-font-size-96)",
+      {
+        "lineHeight": "1"
+      }
+    ],
+    "9xl": [
+      "8rem",
+      {
+        "lineHeight": "1"
+      }
+    ]
+  },
+  "fontWeight": {
+    "thin": "var(--box-prim-type-typography-font-weight-thin)",
+    "extralight": "var(--box-prim-type-typography-font-weight-extralight)",
+    "light": "var(--box-prim-type-typography-font-weight-light)",
+    "normal": "400",
+    "medium": "var(--box-prim-type-typography-font-weight-medium)",
+    "semibold": "var(--box-prim-type-typography-font-weight-semibold)",
+    "bold": "var(--box-prim-type-typography-font-weight-bold)",
+    "extrabold": "var(--box-prim-type-typography-font-weight-extrabold)",
+    "black": "var(--box-prim-type-typography-font-weight-black)"
+  },
+  "lineHeight": {},
+  "letterSpacing": {}
+}

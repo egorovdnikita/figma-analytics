@@ -1,0 +1,240 @@
+/* Сгенерировано tokens:sync; см. tokens/bindings.json. */
+:root {
+  --canvas: #f5f5f5; /* sys-theme:surface/base/fill/page */
+  --surface: #ffffff; /* sys-theme:surface/base/fill/raised */
+  --raised: #ffffff; /* sys-theme:surface/base/fill/raised */
+  --sunken: #f5f5f5; /* sys-theme:surface/base/fill/layer-subtle */
+  --line: rgb(115 115 115 / 0.16); /* sys-theme:surface/base/border/default */
+  --line-strong: rgb(115 115 115 / 0.32); /* sys-theme:surface/base/border/strong */
+  --line-subtle: rgb(115 115 115 / 0.08); /* sys-theme:surface/base/border/subtle */
+  --ink: #171717; /* sys-theme:surface/base/content/strong */
+  --muted: #737373; /* sys-theme:surface/base/content/muted */
+  --faint: #a3a3a3; /* sys-theme:surface/base/content/subtle */
+  --grass-ink: #4f46e5; /* sys-theme:interaction/accent/soft/content/default */
+  --selection: #ffffff; /* sys-theme:interaction/selection/neutral/fill/default */
+  --danger-ink: #7f1d1d; /* sys-theme:status/content/on-surface/default */
+  --danger-soft: rgb(239 68 68 / 0.16); /* sys-theme:status/fill/soft */
+  --overlay: rgb(0 0 0 / 0.48); /* sys-theme:surface/base/fill/overlay */
+  --grass: #6366f1; /* sys-theme:interaction/accent/solid/fill/default */
+  --grass-hover: #7279f5; /* sys-theme:interaction/accent/solid/fill/hover */
+  --grass-active: #5956eb; /* sys-theme:interaction/accent/solid/fill/active */
+  --grass-soft: rgb(99 102 241 / 0.16); /* sys-theme:interaction/accent/soft/fill/default */
+  --grass-soft-hover: rgb(99 102 241 / 0.24); /* sys-theme:interaction/accent/soft/fill/hover */
+  --danger: #ef4444; /* sys-theme:interaction/status/solid/fill/default */
+  --danger-hover: #f35b5b; /* sys-theme:interaction/status/solid/fill/hover */
+  --danger-active: #e53535; /* sys-theme:interaction/status/solid/fill/active */
+  --soft: rgb(115 115 115 / 0.08); /* sys-theme:interaction/neutral/grayscale/soft/fill/default */
+  --soft-hover: rgb(115 115 115 / 0.16); /* sys-theme:interaction/neutral/grayscale/soft/fill/hover */
+  --soft-active: rgb(115 115 115 / 0.24); /* sys-theme:interaction/neutral/grayscale/soft/fill/active */
+  --ghost-hover: rgb(115 115 115 / 0.08); /* sys-theme:interaction/ghost/fill/hover */
+  --ghost-active: rgb(115 115 115 / 0.16); /* sys-theme:interaction/ghost/fill/active */
+  --outline: rgb(115 115 115 / 0.24); /* sys-theme:interaction/neutral/grayscale/outline/border/default */
+  --outline-hover: rgb(115 115 115 / 0.32); /* sys-theme:interaction/neutral/grayscale/outline/border/hover */
+  --lilac: #7279f5; /* brand-color:color/solid/450 */
+  --lilac-soft: rgb(99 102 241 / 0.08); /* brand-color:color/alpha/8 */
+  --radius-card: 24px; /* brand-rounding:rounding/xl */
+  --radius-control: 16px; /* brand-rounding:rounding/m */
+  --radius-chip: 8px; /* brand-rounding:rounding/xs */
+  --font-body: 'Inter Variable', 'Golos Text', -apple-system, 'Segoe UI', system-ui, sans-serif; /* brand-type:font-family/body */
+  --on-accent: #ffffff; /* sys-theme:interaction/accent/solid/content/default */
+  --on-danger: #ffffff; /* sys-theme:interaction/status/solid/content/default */
+  --control-thumb: #ffffff; /* sys-theme:surface/achromatic/light/fill/solid */
+  --radius-full: 9999px; /* brand-rounding:rounding/full */
+}
+.dark {
+  --canvas: #0a0a0a; /* sys-theme:surface/base/fill/page */
+  --surface: #171717; /* sys-theme:surface/base/fill/raised */
+  --raised: #171717; /* sys-theme:surface/base/fill/raised */
+  --sunken: #262626; /* sys-theme:surface/base/fill/layer-subtle */
+  --line: rgb(115 115 115 / 0.16); /* sys-theme:surface/base/border/default */
+  --line-strong: rgb(115 115 115 / 0.32); /* sys-theme:surface/base/border/strong */
+  --line-subtle: rgb(115 115 115 / 0.08); /* sys-theme:surface/base/border/subtle */
+  --ink: #fafafa; /* sys-theme:surface/base/content/strong */
+  --muted: #a3a3a3; /* sys-theme:surface/base/content/muted */
+  --faint: #737373; /* sys-theme:surface/base/content/subtle */
+  --grass-ink: #7279f5; /* sys-theme:interaction/accent/soft/content/default */
+  --selection: #404040; /* sys-theme:interaction/selection/neutral/fill/default */
+  --danger-ink: #fca5a5; /* sys-theme:status/content/on-surface/default */
+  --danger-soft: rgb(239 68 68 / 0.16); /* sys-theme:status/fill/soft */
+  --overlay: rgb(0 0 0 / 0.8); /* sys-theme:surface/base/fill/overlay */
+  --grass: #7279f5; /* sys-theme:interaction/accent/solid/fill/default */
+  --grass-hover: #6366f1; /* sys-theme:interaction/accent/solid/fill/hover */
+  --grass-active: #5956eb; /* sys-theme:interaction/accent/solid/fill/active */
+  --grass-soft: rgb(99 102 241 / 0.16); /* sys-theme:interaction/accent/soft/fill/default */
+  --grass-soft-hover: rgb(99 102 241 / 0.24); /* sys-theme:interaction/accent/soft/fill/hover */
+  --danger: #f35b5b; /* sys-theme:interaction/status/solid/fill/default */
+  --danger-hover: #ef4444; /* sys-theme:interaction/status/solid/fill/hover */
+  --danger-active: #e53535; /* sys-theme:interaction/status/solid/fill/active */
+  --soft: rgb(115 115 115 / 0.16); /* sys-theme:interaction/neutral/grayscale/soft/fill/default */
+  --soft-hover: rgb(115 115 115 / 0.24); /* sys-theme:interaction/neutral/grayscale/soft/fill/hover */
+  --soft-active: rgb(115 115 115 / 0.32); /* sys-theme:interaction/neutral/grayscale/soft/fill/active */
+  --ghost-hover: rgb(115 115 115 / 0.16); /* sys-theme:interaction/ghost/fill/hover */
+  --ghost-active: rgb(115 115 115 / 0.24); /* sys-theme:interaction/ghost/fill/active */
+  --outline: rgb(115 115 115 / 0.24); /* sys-theme:interaction/neutral/grayscale/outline/border/default */
+  --outline-hover: rgb(115 115 115 / 0.32); /* sys-theme:interaction/neutral/grayscale/outline/border/hover */
+  --lilac: #7279f5; /* brand-color:color/solid/450 */
+  --lilac-soft: rgb(99 102 241 / 0.08); /* brand-color:color/alpha/8 */
+  --radius-card: 24px; /* brand-rounding:rounding/xl */
+  --radius-control: 16px; /* brand-rounding:rounding/m */
+  --radius-chip: 8px; /* brand-rounding:rounding/xs */
+  --font-body: 'Inter Variable', 'Golos Text', -apple-system, 'Segoe UI', system-ui, sans-serif; /* brand-type:font-family/body */
+  --on-accent: #ffffff; /* sys-theme:interaction/accent/solid/content/default */
+  --on-danger: #ffffff; /* sys-theme:interaction/status/solid/content/default */
+  --control-thumb: #ffffff; /* sys-theme:surface/achromatic/light/fill/solid */
+  --radius-full: 9999px; /* brand-rounding:rounding/full */
+}
+:root {
+  --box-prim-spacing-spacing-2: 2px;
+  --box-prim-spacing-spacing-4: 4px;
+  --box-prim-spacing-spacing-6: 6px;
+  --box-prim-spacing-spacing-8: 8px;
+  --box-prim-spacing-spacing-10: 10px;
+  --box-prim-spacing-spacing-12: 12px;
+  --box-prim-spacing-spacing-14: 14px;
+  --box-prim-spacing-spacing-16: 16px;
+  --box-prim-spacing-spacing-18: 18px;
+  --box-prim-spacing-spacing-20: 20px;
+  --box-prim-spacing-spacing-24: 24px;
+  --box-prim-spacing-spacing-28: 28px;
+  --box-prim-spacing-spacing-32: 32px;
+  --box-prim-spacing-spacing-36: 36px;
+  --box-prim-spacing-spacing-40: 40px;
+  --box-prim-spacing-spacing-44: 44px;
+  --box-prim-spacing-spacing-48: 48px;
+  --box-prim-spacing-spacing-52: 52px;
+  --box-prim-spacing-spacing-56: 56px;
+  --box-prim-spacing-spacing-60: 60px;
+  --box-prim-spacing-spacing-64: 64px;
+  --box-prim-spacing-spacing-68: 68px;
+  --box-prim-spacing-spacing-72: 72px;
+  --box-prim-spacing-spacing-76: 76px;
+  --box-prim-spacing-spacing-80: 80px;
+  --box-prim-spacing-spacing-84: 84px;
+  --box-prim-spacing-spacing-88: 88px;
+  --box-prim-spacing-spacing-92: 92px;
+  --box-prim-spacing-spacing-96: 96px;
+  --box-prim-size-size-2: 2px;
+  --box-prim-size-size-4: 4px;
+  --box-prim-size-size-6: 6px;
+  --box-prim-size-size-8: 8px;
+  --box-prim-size-size-10: 10px;
+  --box-prim-size-size-12: 12px;
+  --box-prim-size-size-14: 14px;
+  --box-prim-size-size-16: 16px;
+  --box-prim-size-size-18: 18px;
+  --box-prim-size-size-20: 20px;
+  --box-prim-size-size-24: 24px;
+  --box-prim-size-size-28: 28px;
+  --box-prim-size-size-32: 32px;
+  --box-prim-size-size-36: 36px;
+  --box-prim-size-size-40: 40px;
+  --box-prim-size-size-44: 44px;
+  --box-prim-size-size-48: 48px;
+  --box-prim-size-size-52: 52px;
+  --box-prim-size-size-56: 56px;
+  --box-prim-size-size-60: 60px;
+  --box-prim-size-size-64: 64px;
+  --box-prim-size-size-68: 68px;
+  --box-prim-size-size-72: 72px;
+  --box-prim-size-size-76: 76px;
+  --box-prim-size-size-80: 80px;
+  --box-prim-size-size-84: 84px;
+  --box-prim-size-size-88: 88px;
+  --box-prim-size-size-92: 92px;
+  --box-prim-size-size-96: 96px;
+  --box-prim-rounding-rounding-0: 0px;
+  --box-prim-rounding-rounding-2: 2px;
+  --box-prim-rounding-rounding-4: 4px;
+  --box-prim-rounding-rounding-6: 6px;
+  --box-prim-rounding-rounding-8: 8px;
+  --box-prim-rounding-rounding-10: 10px;
+  --box-prim-rounding-rounding-12: 12px;
+  --box-prim-rounding-rounding-14: 14px;
+  --box-prim-rounding-rounding-16: 16px;
+  --box-prim-rounding-rounding-18: 18px;
+  --box-prim-rounding-rounding-20: 20px;
+  --box-prim-rounding-rounding-24: 24px;
+  --box-prim-rounding-rounding-28: 28px;
+  --box-prim-rounding-rounding-32: 32px;
+  --box-prim-rounding-rounding-36: 36px;
+  --box-prim-rounding-rounding-40: 40px;
+  --box-prim-rounding-rounding-44: 44px;
+  --box-prim-rounding-rounding-48: 48px;
+  --box-prim-rounding-rounding-52: 52px;
+  --box-prim-rounding-rounding-56: 56px;
+  --box-prim-rounding-rounding-60: 60px;
+  --box-prim-rounding-rounding-64: 64px;
+  --box-prim-rounding-rounding-68: 68px;
+  --box-prim-rounding-rounding-72: 72px;
+  --box-prim-rounding-rounding-76: 76px;
+  --box-prim-rounding-rounding-80: 80px;
+  --box-prim-rounding-rounding-84: 84px;
+  --box-prim-rounding-rounding-88: 88px;
+  --box-prim-rounding-rounding-92: 92px;
+  --box-prim-rounding-rounding-96: 96px;
+  --box-prim-rounding-rounding-full: 9999px;
+  --box-prim-type-typography-font-weight-thin: 100;
+  --box-prim-type-typography-font-weight-extralight: 200;
+  --box-prim-type-typography-font-weight-light: 300;
+  --box-prim-type-typography-font-weight-regular: 400;
+  --box-prim-type-typography-font-weight-medium: 500;
+  --box-prim-type-typography-font-weight-semibold: 600;
+  --box-prim-type-typography-font-weight-bold: 700;
+  --box-prim-type-typography-font-weight-extrabold: 800;
+  --box-prim-type-typography-font-weight-black: 900;
+  --box-prim-type-typography-font-size-10: 10px;
+  --box-prim-type-typography-font-size-12: 12px;
+  --box-prim-type-typography-font-size-14: 14px;
+  --box-prim-type-typography-font-size-16: 16px;
+  --box-prim-type-typography-font-size-20: 20px;
+  --box-prim-type-typography-font-size-24: 24px;
+  --box-prim-type-typography-font-size-28: 28px;
+  --box-prim-type-typography-font-size-32: 32px;
+  --box-prim-type-typography-font-size-36: 36px;
+  --box-prim-type-typography-font-size-40: 40px;
+  --box-prim-type-typography-font-size-44: 44px;
+  --box-prim-type-typography-font-size-48: 48px;
+  --box-prim-type-typography-font-size-52: 52px;
+  --box-prim-type-typography-font-size-56: 56px;
+  --box-prim-type-typography-font-size-60: 60px;
+  --box-prim-type-typography-font-size-64: 64px;
+  --box-prim-type-typography-font-size-68: 68px;
+  --box-prim-type-typography-font-size-72: 72px;
+  --box-prim-type-typography-font-size-76: 76px;
+  --box-prim-type-typography-font-size-80: 80px;
+  --box-prim-type-typography-font-size-84: 84px;
+  --box-prim-type-typography-font-size-88: 88px;
+  --box-prim-type-typography-font-size-92: 92px;
+  --box-prim-type-typography-font-size-96: 96px;
+  --box-prim-type-typography-line-height-12: 12px;
+  --box-prim-type-typography-line-height-14: 14px;
+  --box-prim-type-typography-line-height-16: 16px;
+  --box-prim-type-typography-line-height-18: 18px;
+  --box-prim-type-typography-line-height-20: 20px;
+  --box-prim-type-typography-line-height-24: 24px;
+  --box-prim-type-typography-line-height-28: 28px;
+  --box-prim-type-typography-line-height-32: 32px;
+  --box-prim-type-typography-line-height-36: 36px;
+  --box-prim-type-typography-line-height-40: 40px;
+  --box-prim-type-typography-line-height-44: 44px;
+  --box-prim-type-typography-line-height-48: 48px;
+  --box-prim-type-typography-line-height-52: 52px;
+  --box-prim-type-typography-line-height-56: 56px;
+  --box-prim-type-typography-line-height-60: 60px;
+  --box-prim-type-typography-line-height-64: 64px;
+  --box-prim-type-typography-line-height-68: 68px;
+  --box-prim-type-typography-line-height-72: 72px;
+  --box-prim-type-typography-line-height-76: 76px;
+  --box-prim-type-typography-line-height-80: 80px;
+  --box-prim-type-typography-line-height-84: 84px;
+  --box-prim-type-typography-line-height-88: 88px;
+  --box-prim-type-typography-line-height-92: 92px;
+  --box-prim-type-typography-line-height-96: 96px;
+  --box-prim-type-typography-paragraph-spacing-0: 0px;
+  --box-prim-type-typography-paragraph-spacing-4: 4px;
+  --box-prim-type-typography-paragraph-spacing-8: 8px;
+  --box-prim-type-typography-paragraph-spacing-12: 12px;
+  --box-prim-type-typography-paragraph-spacing-16: 16px;
+  --box-prim-type-typography-paragraph-spacing-20: 20px;
+  --box-prim-type-typography-paragraph-spacing-24: 24px;
+}

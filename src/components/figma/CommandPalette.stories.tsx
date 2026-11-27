@@ -31,7 +31,7 @@ export const Playground: Story = {
   render: (args) => {
     const [open, setOpen] = useState(true)
     return (
-      <div style={{ height: '100vh', padding: 24 }}>
+      <div style={{ height: '100vh', padding: "var(--box-prim-spacing-spacing-24)" }}>
         <Button onClick={() => setOpen(true)}>Открыть палитру (⌘K)</Button>
         <CommandPalette {...args} open={open} onClose={() => setOpen(false)} />
       </div>

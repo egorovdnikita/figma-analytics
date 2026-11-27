@@ -17,7 +17,7 @@ const withTheme: Decorator = (Story, context) => {
         minHeight: '100%',
         background: 'var(--canvas)',
         color: 'var(--ink)',
-        padding: 24,
+        padding: "var(--box-prim-spacing-spacing-24)",
       }}
     >
       <Story />

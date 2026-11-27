@@ -34,8 +34,8 @@ export function FigmaConnect({ onConnected }: { onConnected: (user: FigmaUser) =
           <FigmaIcon size={28} />
         </div>
 
-        <h1 className="text-[28px] font-bold leading-tight text-ink">Подключите Figma</h1>
-        <p className="mt-2 text-[14px] leading-relaxed text-muted">
+        <h1 className="text-[length:var(--box-prim-type-typography-font-size-28)] font-bold leading-tight text-ink">Подключите Figma</h1>
+        <p className="mt-2 text-[length:var(--box-prim-type-typography-font-size-14)] leading-relaxed text-muted">
           figma-analytics покажет проекты, файлы, историю версий и обсуждения вашего пространства Figma.
           Нужен personal access token — он хранится только на этом компьютере в зашифрованном
           виде. Ввести его нужно один раз: обновления приложения его не сбрасывают.
@@ -55,7 +55,7 @@ export function FigmaConnect({ onConnected }: { onConnected: (user: FigmaUser) =
               onKeyDown={(event) => event.key === 'Enter' && void submit()}
             />
           </Field>
-          {error ? <p className="mt-2 text-[12px] text-[var(--danger-ink)]">{error}</p> : null}
+          {error ? <p className="mt-2 text-[length:var(--box-prim-type-typography-font-size-12)] text-[var(--danger-ink)]">{error}</p> : null}
         </div>
 
         <div className="mt-6 flex items-center gap-2">

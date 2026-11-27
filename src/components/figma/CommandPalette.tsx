@@ -164,14 +164,14 @@ export function CommandPalette({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Раздел, файл, участник…"
-            className="h-12 w-full bg-transparent text-[14px] text-ink placeholder:text-faint focus:outline-none"
+            className="h-12 w-full bg-transparent text-[length:var(--box-prim-type-typography-font-size-14)] text-ink placeholder:text-faint focus:outline-none"
           />
-          <kbd className="shrink-0 rounded-chip bg-[var(--sunken)] px-1.5 py-0.5 text-[10px] text-muted">esc</kbd>
+          <kbd className="shrink-0 rounded-chip bg-[var(--sunken)] px-1.5 py-0.5 text-[length:var(--box-prim-type-typography-font-size-10)] text-muted">esc</kbd>
         </div>
 
         <div ref={listRef} className="scroll-thin flex-1 overflow-y-auto p-2">
           {results.length === 0 ? (
-            <p className="p-6 text-center text-[14px] text-muted">Ничего не найдено</p>
+            <p className="p-6 text-center text-[length:var(--box-prim-type-typography-font-size-14)] text-muted">Ничего не найдено</p>
           ) : (
             results.map((command, index) => {
               const showGroup = command.group !== lastGroup
@@ -179,7 +179,7 @@ export function CommandPalette({
               return (
                 <div key={command.id}>
                   {showGroup ? (
-                    <p className="px-2 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wide text-faint">
+                    <p className="px-2 pb-1 pt-3 text-[length:var(--box-prim-type-typography-font-size-10)] font-semibold uppercase tracking-wide text-faint">
                       {command.group}
                     </p>
                   ) : null}
@@ -201,9 +201,9 @@ export function CommandPalette({
                     ) : command.icon ? (
                       <AppIcon name={command.icon} size={16} className="shrink-0 text-muted" />
                     ) : null}
-                    <span className="min-w-0 flex-1 truncate text-[14px] text-ink">{command.label}</span>
+                    <span className="min-w-0 flex-1 truncate text-[length:var(--box-prim-type-typography-font-size-14)] text-ink">{command.label}</span>
                     {command.hint ? (
-                      <span className="shrink-0 truncate text-[12px] text-faint">{command.hint}</span>
+                      <span className="shrink-0 truncate text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">{command.hint}</span>
                     ) : null}
                   </button>
                 </div>
@@ -212,7 +212,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <footer className="flex items-center gap-3 bg-[var(--sunken)] px-4 py-2 text-[12px] text-faint">
+        <footer className="flex items-center gap-3 bg-[var(--sunken)] px-4 py-2 text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">
           <span>↑↓ — выбор</span>
           <span>↵ — открыть</span>
           <span className="ml-auto [font-variant-numeric:tabular-nums]">

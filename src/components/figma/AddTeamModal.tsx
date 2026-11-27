@@ -112,7 +112,7 @@ export function AddTeamModal({
         </>
       }
     >
-      <p className="mb-4 text-[14px] leading-relaxed text-muted">
+      <p className="mb-4 text-[length:var(--box-prim-type-typography-font-size-14)] leading-relaxed text-muted">
         Figma не отдаёт список команд по токену — источник нужно указать один раз вручную. Подойдёт
         ссылка на команду целиком или на отдельную папку: в аналитику попадут все файлы оттуда.
       </p>
@@ -134,7 +134,7 @@ export function AddTeamModal({
         {parsed.kind !== 'empty' ? (
           <p
             className={cn(
-              '-mt-2 text-[14px]',
+              '-mt-2 text-[length:var(--box-prim-type-typography-font-size-14)]',
               canSubmit ? 'text-muted' : 'text-[var(--danger-ink)]',
             )}
           >
@@ -158,7 +158,7 @@ export function AddTeamModal({
         </Field>
 
         {error ? (
-          <p className="rounded-control bg-[var(--sunken)] px-3 py-2 text-[12px] text-[var(--danger-ink)]">{error}</p>
+          <p className="rounded-control bg-[var(--sunken)] px-3 py-2 text-[length:var(--box-prim-type-typography-font-size-12)] text-[var(--danger-ink)]">{error}</p>
         ) : null}
       </div>
     </Modal>

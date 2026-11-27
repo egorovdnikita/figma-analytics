@@ -20,7 +20,7 @@ export function Checkbox({
     >
       <span
         className={cn(
-          'flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[6px] border transition-colors',
+          'flex h-[var(--box-prim-size-size-18)] w-[var(--box-prim-size-size-18)] shrink-0 items-center justify-center rounded-[var(--box-prim-rounding-rounding-6)] border transition-colors',
           checked ? 'border-transparent' : 'border-line',
         )}
         style={checked ? { background: color ?? 'var(--grass)' } : undefined}
@@ -38,7 +38,7 @@ export function Checkbox({
           </svg>
         ) : null}
       </span>
-      <span className={cn('truncate text-[14px]', checked ? 'text-ink' : 'text-muted')}>{label}</span>
+      <span className={cn('truncate text-[length:var(--box-prim-type-typography-font-size-14)]', checked ? 'text-ink' : 'text-muted')}>{label}</span>
     </button>
   )
 }

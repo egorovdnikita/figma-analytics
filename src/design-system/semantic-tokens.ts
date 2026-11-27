@@ -1,6 +1,6 @@
-// Сгенерировано scripts/sync-design-tokens.mjs из egorovdnikita/box-ui@5309aef — ◑ System ・ Theme.
+// Сгенерировано scripts/sync-design-tokens.mjs из Box UI · tokens/box-ui (provenance.json) — ◑ System ・ Theme.
 // Руками не править: перезапустите скрипт.
-// Значения, зависящие от бренда и статуса, разрешены в модах Deep и Positive.
+// Значения, зависящие от бренда и статуса, разрешены в модах Deep и Negative.
 export interface SemanticToken { name: string; light: string; dark: string; lightPrimitive: string; darkPrimitive: string }
 export interface SemanticGroup { namespace: string; tokens: SemanticToken[] }
 
@@ -224,17 +224,17 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
     "tokens": [
       {
         "name": "status/fill/solid",
-        "light": "#16a34a",
-        "dark": "#1cb454",
-        "lightPrimitive": "green/solid/600",
-        "darkPrimitive": "green/solid/550"
+        "light": "#ef4444",
+        "dark": "#f35b5b",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/450"
       },
       {
         "name": "status/fill/soft",
-        "light": "#22c55e29",
-        "dark": "#22c55e29",
-        "lightPrimitive": "green/solid/500",
-        "darkPrimitive": "green/solid/500"
+        "light": "#ef444429",
+        "dark": "#ef444429",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/500"
       }
     ]
   },
@@ -243,17 +243,17 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
     "tokens": [
       {
         "name": "status/content/on-surface/default",
-        "light": "#155c31",
-        "dark": "#68e796",
-        "lightPrimitive": "green/solid/850",
-        "darkPrimitive": "green/solid/350"
+        "light": "#7f1d1d",
+        "dark": "#fca5a5",
+        "lightPrimitive": "red/solid/900",
+        "darkPrimitive": "red/solid/300"
       },
       {
         "name": "status/content/on-surface/muted",
-        "light": "#22c55e7a",
-        "dark": "#22c55e7a",
-        "lightPrimitive": "green/solid/500",
-        "darkPrimitive": "green/solid/500"
+        "light": "#ef44447a",
+        "dark": "#ef44447a",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/500"
       },
       {
         "name": "status/content/on-solid/default",
@@ -296,7 +296,7 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
         "darkPrimitive": "indigo/solid/550"
       },
       {
-        "name": "interaction/accent/solid/content/enabled",
+        "name": "interaction/accent/solid/content/default",
         "light": "#ffffff",
         "dark": "#ffffff",
         "lightPrimitive": "alpha/white/100",
@@ -324,7 +324,7 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
         "darkPrimitive": "indigo/solid/500"
       },
       {
-        "name": "interaction/accent/soft/content/enabled",
+        "name": "interaction/accent/soft/content/default",
         "light": "#4f46e5",
         "dark": "#7279f5",
         "lightPrimitive": "indigo/solid/600",
@@ -352,7 +352,7 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
         "darkPrimitive": "indigo/solid/500"
       },
       {
-        "name": "interaction/accent/outline/content/enabled",
+        "name": "interaction/accent/outline/content/default",
         "light": "#4f46e5",
         "dark": "#7279f5",
         "lightPrimitive": "indigo/solid/600",
@@ -365,27 +365,27 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
     "tokens": [
       {
         "name": "interaction/status/solid/fill/default",
-        "light": "#16a34a",
-        "dark": "#1cb454",
-        "lightPrimitive": "green/solid/600",
-        "darkPrimitive": "green/solid/550"
+        "light": "#ef4444",
+        "dark": "#f35b5b",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/450"
       },
       {
         "name": "interaction/status/solid/fill/hover",
-        "light": "#1cb454",
-        "dark": "#16a34a",
-        "lightPrimitive": "green/solid/550",
-        "darkPrimitive": "green/solid/600"
+        "light": "#f35b5b",
+        "dark": "#ef4444",
+        "lightPrimitive": "red/solid/450",
+        "darkPrimitive": "red/solid/500"
       },
       {
         "name": "interaction/status/solid/fill/active",
-        "light": "#169144",
-        "dark": "#169144",
-        "lightPrimitive": "green/solid/650",
-        "darkPrimitive": "green/solid/650"
+        "light": "#e53535",
+        "dark": "#e53535",
+        "lightPrimitive": "red/solid/550",
+        "darkPrimitive": "red/solid/550"
       },
       {
-        "name": "interaction/status/solid/content/enabled",
+        "name": "interaction/status/solid/content/default",
         "light": "#ffffff",
         "dark": "#ffffff",
         "lightPrimitive": "alpha/white/100",
@@ -393,59 +393,59 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
       },
       {
         "name": "interaction/status/soft/fill/default",
-        "light": "#22c55e29",
-        "dark": "#22c55e29",
-        "lightPrimitive": "green/solid/500",
-        "darkPrimitive": "green/solid/500"
+        "light": "#ef444429",
+        "dark": "#ef444429",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/500"
       },
       {
         "name": "interaction/status/soft/fill/hover",
-        "light": "#22c55e3d",
-        "dark": "#22c55e3d",
-        "lightPrimitive": "green/solid/500",
-        "darkPrimitive": "green/solid/500"
+        "light": "#ef44443d",
+        "dark": "#ef44443d",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/500"
       },
       {
         "name": "interaction/status/soft/fill/active",
-        "light": "#22c55e7a",
-        "dark": "#22c55e7a",
-        "lightPrimitive": "green/solid/500",
-        "darkPrimitive": "green/solid/500"
+        "light": "#ef44447a",
+        "dark": "#ef44447a",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/500"
       },
       {
-        "name": "interaction/status/soft/content/enabled",
-        "light": "#155c31",
-        "dark": "#68e796",
-        "lightPrimitive": "green/solid/850",
-        "darkPrimitive": "green/solid/350"
+        "name": "interaction/status/soft/content/default",
+        "light": "#7f1d1d",
+        "dark": "#fca5a5",
+        "lightPrimitive": "red/solid/900",
+        "darkPrimitive": "red/solid/300"
       },
       {
         "name": "interaction/status/outline/border/default",
-        "light": "#22c55e7a",
-        "dark": "#22c55e7a",
-        "lightPrimitive": "green/solid/500",
-        "darkPrimitive": "green/solid/500"
+        "light": "#ef44447a",
+        "dark": "#ef44447a",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/500"
       },
       {
         "name": "interaction/status/outline/border/hover",
-        "light": "#22c55ea3",
-        "dark": "#22c55ea3",
-        "lightPrimitive": "green/solid/500",
-        "darkPrimitive": "green/solid/500"
+        "light": "#ef4444a3",
+        "dark": "#ef4444a3",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/500"
       },
       {
         "name": "interaction/status/outline/border/active",
-        "light": "#22c55ecc",
-        "dark": "#22c55ecc",
-        "lightPrimitive": "green/solid/500",
-        "darkPrimitive": "green/solid/500"
+        "light": "#ef4444cc",
+        "dark": "#ef4444cc",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/500"
       },
       {
-        "name": "interaction/status/outline/content/enabled",
-        "light": "#155c31",
-        "dark": "#68e796",
-        "lightPrimitive": "green/solid/850",
-        "darkPrimitive": "green/solid/350"
+        "name": "interaction/status/outline/content/default",
+        "light": "#7f1d1d",
+        "dark": "#fca5a5",
+        "lightPrimitive": "red/solid/900",
+        "darkPrimitive": "red/solid/300"
       }
     ]
   },
@@ -474,7 +474,7 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
         "darkPrimitive": "neutral/solid/500"
       },
       {
-        "name": "interaction/neutral/grayscale/solid/content/enabled",
+        "name": "interaction/neutral/grayscale/solid/content/default",
         "light": "#171717",
         "dark": "#fafafa",
         "lightPrimitive": "neutral/solid/900",
@@ -502,7 +502,7 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
         "darkPrimitive": "neutral/solid/500"
       },
       {
-        "name": "interaction/neutral/grayscale/soft/content/enabled",
+        "name": "interaction/neutral/grayscale/soft/content/default",
         "light": "#171717",
         "dark": "#fafafa",
         "lightPrimitive": "neutral/solid/900",
@@ -530,7 +530,7 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
         "darkPrimitive": "neutral/solid/500"
       },
       {
-        "name": "interaction/neutral/grayscale/outline/content/enabled",
+        "name": "interaction/neutral/grayscale/outline/content/default",
         "light": "#171717",
         "dark": "#fafafa",
         "lightPrimitive": "neutral/solid/900",
@@ -570,7 +570,7 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
         "darkPrimitive": "alpha/transparent"
       },
       {
-        "name": "interaction/ghost/content/enabled",
+        "name": "interaction/ghost/content/default",
         "light": "#171717",
         "dark": "#fafafa",
         "lightPrimitive": "neutral/solid/900",
@@ -603,7 +603,7 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
         "darkPrimitive": "neutral/solid/500"
       },
       {
-        "name": "interaction/selection/neutral/content/enabled",
+        "name": "interaction/selection/neutral/content/default",
         "light": "#171717",
         "dark": "#fafafa",
         "lightPrimitive": "neutral/solid/900",
@@ -628,10 +628,10 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
     "tokens": [
       {
         "name": "status/border/default",
-        "light": "#22c55e7a",
-        "dark": "#22c55e7a",
-        "lightPrimitive": "green/solid/500",
-        "darkPrimitive": "green/solid/500"
+        "light": "#ef44447a",
+        "dark": "#ef44447a",
+        "lightPrimitive": "red/solid/500",
+        "darkPrimitive": "red/solid/500"
       }
     ]
   },
@@ -707,7 +707,7 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
         "darkPrimitive": "alpha/white/32"
       },
       {
-        "name": "interaction/static/content/on-surface/enabled",
+        "name": "interaction/static/content/on-surface/default",
         "light": "#ffffff",
         "dark": "#ffffff",
         "lightPrimitive": "alpha/white/100",

@@ -56,12 +56,12 @@ export function ActivityPanel({
             type="button"
             onClick={() => toggle(kind)}
             className={cn(
-              'flex h-7 items-center gap-1.5 rounded-chip px-2.5 text-[14px] transition-colors',
+              'flex h-7 items-center gap-1.5 rounded-chip px-2.5 text-[length:var(--box-prim-type-typography-font-size-14)] transition-colors',
               kinds.has(kind) ? 'bg-[var(--sunken)] text-ink' : 'text-faint hover:text-muted',
             )}
             aria-pressed={kinds.has(kind)}
           >
-            <span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: EVENT_COLOR_VAR[kind] }} />
+            <span className="h-2.5 w-2.5 rounded-[var(--box-prim-rounding-rounding-2)]" style={{ background: EVENT_COLOR_VAR[kind] }} />
             {EVENT_LABELS[kind]}
           </button>
         ))}
@@ -73,13 +73,13 @@ export function ActivityPanel({
               setLimit(PAGE)
             }}
             placeholder="Поиск по автору, файлу, тексту…"
-            className="h-8 text-[14px]"
+            className="h-8 text-[length:var(--box-prim-type-typography-font-size-14)]"
           />
         </div>
       </div>
 
       <div className="rounded-card bg-surface p-2">
-        <p className="px-2 py-1.5 text-[12px] text-muted">
+        <p className="px-2 py-1.5 text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">
           {filtered.length.toLocaleString('ru')} событий · показано {visible.length.toLocaleString('ru')}
         </p>
 
@@ -102,21 +102,21 @@ export function ActivityPanel({
                   <span className="h-[22px] w-[22px] shrink-0 rounded-full bg-[var(--sunken)]" aria-hidden />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="text-[14px] text-ink">
+                  <p className="text-[length:var(--box-prim-type-typography-font-size-14)] text-ink">
                     <span className="font-medium">{event.handle || 'Система'}</span>{' '}
                     <span className="text-muted">{describe(event)}</span>
                   </p>
                   {event.message ? (
-                    <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-muted">{event.message}</p>
+                    <p className="mt-0.5 line-clamp-2 text-[length:var(--box-prim-type-typography-font-size-12)] leading-snug text-muted">{event.message}</p>
                   ) : null}
-                  <p className="mt-0.5 text-[12px] text-faint">
+                  <p className="mt-0.5 text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">
                     {event.fileName}
                     {event.projectName ? ` · ${event.projectName}` : ''}
                   </p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="text-[12px] text-muted">{format(new Date(event.ts), 'd MMM, HH:mm', { locale: ru })}</p>
-                  <p className="text-[12px] text-faint">{relativeTime(event.ts)}</p>
+                  <p className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">{format(new Date(event.ts), 'd MMM, HH:mm', { locale: ru })}</p>
+                  <p className="text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">{relativeTime(event.ts)}</p>
                 </div>
               </button>
             </li>
@@ -128,7 +128,7 @@ export function ActivityPanel({
             <button
               type="button"
               onClick={() => setLimit((v) => v + PAGE)}
-              className="h-8 rounded-control px-3 text-[12px] text-muted hover:bg-[var(--ghost-hover)] hover:text-ink"
+              className="h-8 rounded-control px-3 text-[length:var(--box-prim-type-typography-font-size-12)] text-muted hover:bg-[var(--ghost-hover)] hover:text-ink"
             >
               Показать ещё {Math.min(PAGE, filtered.length - visible.length)}
             </button>
@@ -136,7 +136,7 @@ export function ActivityPanel({
         ) : null}
 
         {filtered.length === 0 ? (
-          <p className="p-6 text-center text-[14px] text-muted">Ничего не найдено</p>
+          <p className="p-6 text-center text-[length:var(--box-prim-type-typography-font-size-14)] text-muted">Ничего не найдено</p>
         ) : null}
       </div>
     </div>

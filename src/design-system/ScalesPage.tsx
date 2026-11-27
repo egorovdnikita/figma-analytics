@@ -11,9 +11,9 @@ import {
 
 function Section({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
   return (
-    <section style={{ marginBottom: 32 }}>
-      <h3 style={{ font: '700 14px/1.4 var(--font-body)', color: 'var(--ink)', marginBottom: 4 }}>{title}</h3>
-      <p style={{ font: '400 12px/1.5 var(--font-body)', color: 'var(--muted)', marginBottom: 12 }}>{description}</p>
+    <section style={{ marginBottom: "var(--box-prim-spacing-spacing-32)" }}>
+      <h3 style={{ font: '700 14px/1.4 var(--font-body)', color: 'var(--ink)', marginBottom: "var(--box-prim-spacing-spacing-4)" }}>{title}</h3>
+      <p style={{ font: '400 12px/1.5 var(--font-body)', color: 'var(--muted)', marginBottom: "var(--box-prim-spacing-spacing-12)" }}>{description}</p>
       {children}
     </section>
   )
@@ -22,14 +22,14 @@ function Section({ title, description, children }: { title: string; description:
 function BarRow({ value, max }: { value: number; max: number }) {
   const px = typeof value === 'number' ? value : 0
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '3px 0' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: "var(--box-prim-spacing-spacing-10)", padding: '3px 0' }}>
       <span style={{ width: 34, flexShrink: 0, font: '500 11px/1.4 monospace', color: 'var(--muted)' }}>{value}</span>
       <div
         style={{
-          height: 12,
+          height: "var(--box-prim-size-size-12)",
           width: Math.max(2, (px / max) * 240),
           background: 'var(--lilac)',
-          borderRadius: 2,
+          borderRadius: "var(--box-prim-rounding-rounding-2)",
         }}
       />
     </div>
@@ -39,9 +39,9 @@ function BarRow({ value, max }: { value: number; max: number }) {
 function RoundingRow({ value }: { value: number | 'full' }) {
   const radius = value === 'full' ? 9999 : value
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '3px 0' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: "var(--box-prim-spacing-spacing-10)", padding: '3px 0' }}>
       <span style={{ width: 34, flexShrink: 0, font: '500 11px/1.4 monospace', color: 'var(--muted)' }}>{value}</span>
-      <div style={{ width: 40, height: 24, background: 'var(--lilac-soft)', border: '1px solid var(--lilac)', borderRadius: radius }} />
+      <div style={{ width: "var(--box-prim-size-size-40)", height: "var(--box-prim-size-size-24)", background: 'var(--lilac-soft)', border: '1px solid var(--lilac)', borderRadius: radius }} />
     </div>
   )
 }
@@ -49,7 +49,7 @@ function RoundingRow({ value }: { value: number | 'full' }) {
 export function ScalesPage() {
   return (
     <div>
-      <p style={{ font: '400 13px/1.6 var(--font-body)', color: 'var(--muted)', marginBottom: 24 }}>
+      <p style={{ font: '400 13px/1.6 var(--font-body)', color: 'var(--muted)', marginBottom: "var(--box-prim-spacing-spacing-24)" }}>
         Figma Analytics | Primitives — коллекции <code>Spacing</code>, <code>Rounding</code>,{' '}
         <code>Size</code>, <code>Opacity</code>, <code>Typography</code> (единственный режим Value)
         в точности как в Figma. Это сырые числовые шкалы — семантические токены (Скругления,
@@ -63,7 +63,7 @@ export function ScalesPage() {
       </Section>
 
       <Section title="Rounding" description="31 значение: 0–96 плюс full (9999) для полного скругления.">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: "var(--box-prim-spacing-spacing-4)" }}>
           {ROUNDING_SCALE.map((v) => (
             <RoundingRow key={String(v)} value={v} />
           ))}
@@ -77,7 +77,7 @@ export function ScalesPage() {
       </Section>
 
       <Section title="Typography — font-weight" description="9 ступеней, из них компоненты приложения используют medium (500) и semibold (600).">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: "var(--box-prim-spacing-spacing-16)" }}>
           {FONT_WEIGHT_SCALE.map((w) => (
             <div key={w.name} style={{ font: `${w.value} 15px/1.4 var(--font-body)`, color: 'var(--ink)' }}>
               {w.name} {w.value}
@@ -99,7 +99,7 @@ export function ScalesPage() {
       </Section>
 
       <Section title="Typography — letter-spacing" description="11 ступеней, 0…-3px.">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: "var(--box-prim-spacing-spacing-12)" }}>
           {LETTER_SPACING_SCALE.map((v) => (
             <span key={v} style={{ font: '400 11px/1.4 monospace', color: 'var(--muted)' }}>
               {v}
@@ -109,7 +109,7 @@ export function ScalesPage() {
       </Section>
 
       <Section title="Typography — paragraph-spacing" description="7 ступеней, 0–24px.">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: "var(--box-prim-spacing-spacing-12)" }}>
           {PARAGRAPH_SPACING_SCALE.map((v) => (
             <span key={v} style={{ font: '400 11px/1.4 monospace', color: 'var(--muted)' }}>
               {v}

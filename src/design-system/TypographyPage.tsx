@@ -13,7 +13,7 @@ export function TypographyPage({ mode }: { mode: FontFamilyMode }) {
   const fontFamily = FONT_STACKS[MODE_TO_FONT_VARIANT[mode]]
   return (
     <div style={{ ['--ds-font' as string]: fontFamily }}>
-      <p style={{ font: '400 13px/1.6 var(--font-body)', color: 'var(--muted)', marginBottom: 20 }}>
+      <p style={{ font: '400 13px/1.6 var(--font-body)', color: 'var(--muted)', marginBottom: "var(--box-prim-spacing-spacing-20)" }}>
         Figma Analytics | Tokens — коллекция <code>Typography</code> (4 режима шрифта: Inter, Inter
         Display, Inter Tight, Inter Variable — числовая шкала одна и та же, режим меняет
         только <code>font-family</code>) + коллекция <code>Grid</code> (брейкпоинты
@@ -30,7 +30,7 @@ export function TypographyPage({ mode }: { mode: FontFamilyMode }) {
         return (
           <div
             key={step.name}
-            style={{ display: 'flex', alignItems: 'baseline', gap: 16, borderBottom: '1px solid var(--line)', padding: '10px 0' }}
+            style={{ display: 'flex', alignItems: 'baseline', gap: "var(--box-prim-spacing-spacing-16)", borderBottom: '1px solid var(--line)', padding: "var(--box-prim-spacing-spacing-10) 0" }}
           >
             <code style={{ width: 90, flexShrink: 0, font: '400 11px/1.4 monospace', color: 'var(--muted)' }}>
               {step.name}
@@ -38,7 +38,7 @@ export function TypographyPage({ mode }: { mode: FontFamilyMode }) {
             <span
               style={{
                 fontFamily: 'var(--ds-font)',
-                fontWeight: 600,
+                fontWeight: "var(--box-prim-type-typography-font-weight-semibold)",
                 fontSize: step.desktop.fontSize,
                 lineHeight: `${step.desktop.lineHeight}px`,
                 letterSpacing: step.desktop.letterSpacing,

@@ -1,4 +1,4 @@
-// Сгенерировано scripts/sync-design-tokens.mjs из egorovdnikita/box-ui@5309aef — ☯︎ Brand ・ Typography + ◑ System ・ Responsive.
+// Сгенерировано scripts/sync-design-tokens.mjs из Box UI · tokens/box-ui (provenance.json) — ☯︎ Brand ・ Typography + ◑ System ・ Responsive.
 // Руками не править: перезапустите скрипт.
 export const FONT_FAMILY_MODES = ["Inter","Inter Display","Inter Tight","Inter Variable"] as const
 export type FontFamilyMode = (typeof FONT_FAMILY_MODES)[number]
@@ -50,7 +50,7 @@ export const TYPE_SCALE: TypeStep[] = [
     }
   },
   {
-    "name": "heading/H1",
+    "name": "heading/h1",
     "desktop": {
       "fontSize": 48,
       "lineHeight": 56,
@@ -63,7 +63,7 @@ export const TYPE_SCALE: TypeStep[] = [
     }
   },
   {
-    "name": "heading/H2",
+    "name": "heading/h2",
     "desktop": {
       "fontSize": 40,
       "lineHeight": 48,
@@ -76,7 +76,7 @@ export const TYPE_SCALE: TypeStep[] = [
     }
   },
   {
-    "name": "heading/H3",
+    "name": "heading/h3",
     "desktop": {
       "fontSize": 32,
       "lineHeight": 40,
@@ -89,7 +89,7 @@ export const TYPE_SCALE: TypeStep[] = [
     }
   },
   {
-    "name": "heading/H4",
+    "name": "heading/h4",
     "desktop": {
       "fontSize": 24,
       "lineHeight": 32,
@@ -102,7 +102,7 @@ export const TYPE_SCALE: TypeStep[] = [
     }
   },
   {
-    "name": "heading/H5",
+    "name": "heading/h5",
     "desktop": {
       "fontSize": 20,
       "lineHeight": 24,

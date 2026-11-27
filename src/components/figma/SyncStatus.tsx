@@ -71,7 +71,7 @@ export function SyncStatus({
             />
           </div>
           <span
-            className="min-w-0 truncate text-[12px] text-muted [font-variant-numeric:tabular-nums]"
+            className="min-w-0 truncate text-[length:var(--box-prim-type-typography-font-size-12)] text-muted [font-variant-numeric:tabular-nums]"
             title={progress?.current || undefined}
           >
             {waiting > 0
@@ -83,7 +83,7 @@ export function SyncStatus({
                   ? 'Фоновое обновление'
                   : 'Синхронизация'}
           </span>
-          <Button variant="ghost" size="sm" onClick={onStop} className="h-7 px-2 text-[12px]">
+          <Button variant="ghost" size="sm" onClick={onStop} className="h-7 px-2 text-[length:var(--box-prim-type-typography-font-size-12)]">
             Стоп
           </Button>
         </div>
@@ -95,7 +95,7 @@ export function SyncStatus({
           onClick={() => setDetailsOpen(true)}
           disabled={!errorDetails}
           className={cn(
-            'max-w-[280px] truncate rounded-control px-2 py-1 text-[12px] text-[var(--danger-ink)]',
+            'max-w-[280px] truncate rounded-control px-2 py-1 text-[length:var(--box-prim-type-typography-font-size-12)] text-[var(--danger-ink)]',
             errorDetails && 'hover:bg-[var(--ghost-hover)]',
           )}
         >
@@ -104,7 +104,7 @@ export function SyncStatus({
         </button>
       ) : lastSyncAt ? (
         <span
-          className="cursor-help truncate text-[12px] text-faint"
+          className="cursor-help truncate text-[length:var(--box-prim-type-typography-font-size-12)] text-faint"
           title={autoSyncHint(nextAutoSyncAt)}
         >
           обновлено {relativeTime(new Date(lastSyncAt).toISOString())}
@@ -140,10 +140,10 @@ export function SyncStatus({
           </Button>
         }
       >
-        <p className="mb-3 text-[14px] leading-relaxed text-muted">{error}</p>
+        <p className="mb-3 text-[length:var(--box-prim-type-typography-font-size-14)] leading-relaxed text-muted">{error}</p>
         <div className="scroll-thin max-h-[320px] overflow-y-auto rounded-control bg-[var(--sunken)] p-3">
           {(errorDetails ?? '').split('\n').map((line, index) => (
-            <p key={index} className="text-[14px] leading-relaxed text-ink">
+            <p key={index} className="text-[length:var(--box-prim-type-typography-font-size-14)] leading-relaxed text-ink">
               {line}
             </p>
           ))}

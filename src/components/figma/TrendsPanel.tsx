@@ -123,9 +123,9 @@ export function TrendsPanel({
           />
         }
         table={
-          <table className="w-full text-[14px]">
+          <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
             <thead>
-              <tr className="text-left text-[12px] text-faint">
+              <tr className="text-left text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">
                 <th className="pb-1.5 font-medium">Период</th>
                 <th className="pb-1.5 pl-2 text-right font-medium">Факт</th>
                 <th className="pb-1.5 pl-2 text-right font-medium">Среднее</th>
@@ -182,9 +182,9 @@ export function TrendsPanel({
             />
           }
           table={
-            <table className="w-full text-[14px]">
+            <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
               <thead>
-                <tr className="text-left text-[12px] text-faint">
+                <tr className="text-left text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">
                   <th className="pb-1.5 font-medium">Период</th>
                   <th className="pb-1.5 pl-2 text-right font-medium">Сейчас</th>
                   <th className="pb-1.5 pl-2 text-right font-medium">Год назад</th>
@@ -223,7 +223,7 @@ export function TrendsPanel({
           title="Накопленный объём"
           subtitle="Как рос суммарный след команды"
           table={
-            <table className="w-full text-[14px]">
+            <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
               <tbody>
                 {model.timeline.map((bucket, index) => (
                   <tr key={bucket.key} className="border-t border-line">
@@ -258,7 +258,7 @@ export function TrendsPanel({
         title="Календарь активности"
         subtitle="Каждый день за последний год — сразу видны отпуска, авралы и мёртвые недели"
         table={
-          <table className="w-full text-[14px]">
+          <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
             <tbody>
               {model.calendar.cells
                 .filter((cell) => cell.count > 0)
@@ -284,7 +284,7 @@ export function TrendsPanel({
           title="Сезонность по месяцам"
           subtitle="Год × месяц за всю историю"
           table={
-            <table className="w-full text-[14px]">
+            <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
               <tbody>
                 {model.matrix.rows.map((row) => (
                   <tr key={row.year} className="border-t border-line">
@@ -305,7 +305,7 @@ export function TrendsPanel({
           title="Изменение по типам событий"
           subtitle={`текущий период ${PREVIOUS_LABEL[granularity]}`}
           table={
-            <table className="w-full text-[14px]">
+            <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
               <tbody>
                 {model.kindDeltas.map((row) => (
                   <tr key={row.kind} className="border-t border-line">
@@ -325,9 +325,9 @@ export function TrendsPanel({
               const positive = (row.delta ?? 0) >= 0
               return (
                 <div key={row.kind}>
-                  <div className="mb-1 flex items-baseline justify-between text-[14px]">
+                  <div className="mb-1 flex items-baseline justify-between text-[length:var(--box-prim-type-typography-font-size-14)]">
                     <span className="flex items-center gap-1.5 text-ink">
-                      <span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: EVENT_COLOR_VAR[row.kind] }} />
+                      <span className="h-2.5 w-2.5 rounded-[var(--box-prim-rounding-rounding-2)]" style={{ background: EVENT_COLOR_VAR[row.kind] }} />
                       {EVENT_LABELS[row.kind]}
                     </span>
                     <span
@@ -338,10 +338,10 @@ export function TrendsPanel({
                     </span>
                   </div>
                   {/* Расходящаяся полоса от центра: вправо рост, влево спад */}
-                  <div className="relative h-2.5 rounded-[4px] bg-[var(--sunken)]">
+                  <div className="relative h-2.5 rounded-[var(--box-prim-rounding-rounding-4)] bg-[var(--sunken)]">
                     <span className="absolute left-1/2 top-0 h-full w-px bg-[var(--viz-axis)]" />
                     <div
-                      className="absolute top-0 h-full rounded-[4px]"
+                      className="absolute top-0 h-full rounded-[var(--box-prim-rounding-rounding-4)]"
                       style={{
                         width: `${magnitude / 2}%`,
                         left: positive ? '50%' : undefined,
@@ -361,9 +361,9 @@ export function TrendsPanel({
         title="Кто поднимается и падает в рейтинге"
         subtitle="Место участника по активности в каждом периоде — 1 сверху"
         table={
-          <table className="w-full text-[14px]">
+          <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
             <thead>
-              <tr className="text-left text-[12px] text-faint">
+              <tr className="text-left text-[length:var(--box-prim-type-typography-font-size-12)] text-faint">
                 <th className="pb-1.5 font-medium">Участник</th>
                 {model.rank.buckets.map((label) => (
                   <th key={label} className="pb-1.5 pl-2 text-right font-medium">
@@ -388,7 +388,7 @@ export function TrendsPanel({
         }
       >
         {model.rank.series.length === 0 ? (
-          <p className="text-[12px] text-muted">Недостаточно данных</p>
+          <p className="text-[length:var(--box-prim-type-typography-font-size-12)] text-muted">Недостаточно данных</p>
         ) : (
           <BumpChart
             series={model.rank.series}
@@ -403,7 +403,7 @@ export function TrendsPanel({
         title="Темп каждого участника"
         subtitle="Одинаковый масштаб времени, разные люди — видно, кто разогнался, а кто затих"
         table={
-          <table className="w-full text-[14px]">
+          <table className="w-full text-[length:var(--box-prim-type-typography-font-size-14)]">
             <tbody>
               {model.perPersonSeries.map((entry) => (
                 <tr key={entry.label} className="border-t border-line">

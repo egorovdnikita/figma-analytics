@@ -32,10 +32,10 @@ export const Playground: Story = {}
 export const ВсеВарианты: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: "var(--box-prim-spacing-spacing-12)" }}>
       {BUTTON_VARIANTS.map((variant) => (
-        <div key={variant} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <span style={{ width: 72, fontSize: 12, color: 'var(--muted)' }}>{variant}</span>
+        <div key={variant} style={{ display: 'flex', gap: "var(--box-prim-spacing-spacing-8)", alignItems: 'center' }}>
+          <span style={{ width: "var(--box-prim-size-size-72)", fontSize: "var(--box-prim-type-typography-font-size-12)", color: 'var(--muted)' }}>{variant}</span>
           {BUTTON_SIZES.map((size) => (
             <Button key={size} variant={variant} size={size}>
               Кнопка

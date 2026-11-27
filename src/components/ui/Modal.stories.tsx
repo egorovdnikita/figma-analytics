@@ -24,7 +24,7 @@ export const Playground: Story = {
   render: () => {
     const [open, setOpen] = useState(true)
     return (
-      <div style={{ padding: 24 }}>
+      <div style={{ padding: "var(--box-prim-spacing-spacing-24)" }}>
         <Button onClick={() => setOpen(true)}>Открыть модальное окно</Button>
         <Modal
           open={open}

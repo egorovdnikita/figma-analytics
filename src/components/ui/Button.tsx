@@ -12,19 +12,19 @@ const buttonBase =
  * темнее, и brightness этого не повторит. */
 export const buttonVariants: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--grass)] text-white hover:bg-[var(--grass-hover)] active:bg-[var(--grass-active)]',
+    'bg-[var(--grass)] text-[var(--on-accent)] hover:bg-[var(--grass-hover)] active:bg-[var(--grass-active)]',
   soft: 'bg-[var(--soft)] text-ink hover:bg-[var(--soft-hover)] active:bg-[var(--soft-active)]',
   outline:
     'border border-[var(--outline)] bg-transparent text-ink hover:border-[var(--outline-hover)] active:bg-[var(--ghost-hover)]',
   ghost: 'text-muted hover:bg-[var(--ghost-hover)] hover:text-ink active:bg-[var(--ghost-active)]',
   danger:
-    'bg-[var(--danger)] text-white hover:bg-[var(--danger-hover)] active:bg-[var(--danger-active)]',
+    'bg-[var(--danger)] text-[var(--on-danger)] hover:bg-[var(--danger-hover)] active:bg-[var(--danger-active)]',
 }
 
 export const buttonSizes: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-[12px]',
+  sm: 'h-8 px-3 text-[length:var(--box-prim-type-typography-font-size-12)]',
   md: 'h-10 px-4 text-sm',
-  lg: 'h-12 px-6 text-[14px]',
+  lg: 'h-12 px-6 text-[length:var(--box-prim-type-typography-font-size-14)]',
 }
 
 export const BUTTON_VARIANTS = Object.keys(buttonVariants) as ButtonVariant[]

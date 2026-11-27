@@ -26,6 +26,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npm run tokens:check
       - run: npm test
       - run: npm run storybook:coverage
       - run: npm run build-storybook
